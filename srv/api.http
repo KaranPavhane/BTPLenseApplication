@@ -1,0 +1,18 @@
+### Fetch usage WITH parameters
+POST http://localhost:4004/odata/v4/uas/fetchUsage
+Content-Type: application/json
+
+{
+  "fromDate": "202511",
+  "toDate":   "202511"
+}
+
+
+### Fetch usage WITH parameters
+POST http://localhost:4004/odata/v4/uas/fetchCost
+Content-Type: application/json
+
+{
+  "fromDate": "202511",
+  "toDate":   "202511"
+}

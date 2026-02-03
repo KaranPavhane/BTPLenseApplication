@@ -1,0 +1,29 @@
+{
+  "GLOBAL_ACCOUNTS": [
+    {
+      "authUrl": "https://initiumdigitalpvtltd.authentication.eu10.hana.ondemand.com/oauth/token",
+      "clientId": "sb-5eead6c7-ae37-4e33-bb37-54c261f8f385!b501823|uas!b36585",
+      "clientSecret": "6589e840-701a-4fc9-8294-901884444e12$9OyAGVOiGlKFvOrrxQYfWxaH7YCmCqvVhNbiUMZJM6c=",
+      "usageUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlyUsage",
+      "costUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlySubaccountsCost"
+    },
+    {
+      "authUrl": "https://3c545717trial-ga.authentication.eu10.hana.ondemand.com/oauth/token",
+      "clientId": "sb-e4a173c6-4fa0-46e9-8f1c-56af315acc7f!b629765|uas!b36585",
+      "clientSecret": "b28d07db-b82d-4134-a0ec-1c867d19c082$PoUvw26LoUEWTONF46-sx6Ta_qhhkZjvsMCLfxVZTmc=",
+      "usageUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlyUsage",
+      "costUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlySubaccountsCost"
+    }
+  ]
+}
+
+
+
+
+
+
+
+
+
+
+

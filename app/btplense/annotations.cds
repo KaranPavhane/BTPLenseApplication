@@ -1,0 +1,1 @@
+using uasService as service from '../../srv/service';
