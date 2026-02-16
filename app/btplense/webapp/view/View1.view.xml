@@ -15,6 +15,8 @@
             id="idIconTabBarNoIcons"
             expanded="{device>/isNoPhone}"
             class="sapUiResponsiveContentPadding"
+            selectedKey="monitor"
+            select="onTabChange"
         >
             <m:items>
                 <m:IconTabFilter
@@ -25,16 +27,11 @@
                     tooltip="Uses Monitor"
                     iconColor="Positive"
                 >
-                    
-                    <m:Panel
-                        id="fromToDatePanel"
-                    >
+                    <m:Panel id="fromToDatePanel">
                         <m:headerToolbar>
                             <m:OverflowToolbar>
-                                <core:Icon src="sap-icon://filter" />
-                                <m:Title text="Filters" 
-                                    
-                                />
+                                <!-- <core:Icon src="sap-icon://filter" /> -->
+                                <m:Title text="" />
 
                                 <m:ToolbarSpacer />
 
@@ -70,7 +67,6 @@
                                     icon="sap-icon://search"
                                     width="30px"
                                     type="Success"
-                                  
                                     press="onPressLoadUsageData"
                                     class="sapUiSmallMarginEnd"
                                 />
@@ -212,6 +208,31 @@
                             >
                                 <m:VBox>
                                     <m:Text
+                                        text="Global Account"
+                                        class="statTitle"
+                                    />
+                                    <m:Text
+                                        text="{= ${obj>/uniqueGlobalAccounts}.length }"
+                                        class="statValue"
+                                    />
+                                </m:VBox>
+
+                                <m:VBox class="iconBoxOrange">
+                                    <core:Icon
+                                        src="sap-icon://world"
+                                        width="32px"
+                                    />
+                                </m:VBox>
+                            </m:HBox>
+                        </m:VBox>
+
+                        <m:VBox class="statCard">
+                            <m:HBox
+                                justifyContent="SpaceBetween"
+                                alignItems="Center"
+                            >
+                                <m:VBox>
+                                    <m:Text
                                         text="Subaccounts"
                                         class="statTitle"
                                     />
@@ -281,7 +302,7 @@
                         </m:VBox>
                     </m:HBox>
 
-                    <m:Panel
+                    <!-- <m:Panel
                         class="sapUiSmallMargingTop"
                         id="usagesDetailsPanel"
                         visible="false"
@@ -294,193 +315,184 @@
 
                             <m:Text text="({obj>/filteredCount} records)" />
                         </m:HBox>
-                    </m:Panel>
+                    </m:Panel> -->
 
-                    <m:ScrollContainer
+                    <m:VBox
+                        id="usageInfoBar"
+                        visible="false"
                         class="sapUiSmallMarginTop"
-                        height="500px"
+                    >
+                        <m:OverflowToolbar>
+                            <m:Title
+                                text="Usage Data ({obj>/filteredCount})"
+                                level="H4"
+                            />
+                            <m:ToolbarSpacer />
+                            <m:Button
+                                id="btnDownloadUsage"
+                                text="Download Usage"
+                                icon="sap-icon://download"
+                                type="Emphasized"
+                                press=".onDownloadData"
+                            />
+                        </m:OverflowToolbar>
+                    </m:VBox>
+                    <!-- <m:ScrollContainer
+                        height="330px"
                         vertical="true"
                         horizontal="true"
+                    > -->
+                    <table:Table
+                        id="UsageTable"
+                        rows="{obj>/getUsageData}"
+                        visible="false"
+                        selectionMode="None"
+                        rowsUpdated="onUsageTableUpdated"
+                        enableColumnReordering="true"
+                        enableCellFilter="true"
+                        showColumnVisibilityMenu="true"
+                        visibleRowCountMode="Fixed"
                     >
-                        <table:Table
-                            id="UsageTable"
-                            rows="{path: 'obj>/getUsageData'}"
-                            visibleRowCount="10"
-                            selectionMode="None"
-                            visible="false"
-                            enableColumnReordering="true"
-                            columnHeaderVisible="true"
-                        >
-                            <table:extension>
-                                <m:OverflowToolbar>
-                                    <m:Title
-                                        text="Usage Data"
-                                        level="H4"
+                        <table:columns>
+                            <table:Column
+                                width="250px"
+                                sortProperty="globalAccountName"
+                                filterProperty="globalAccountName"
+                            >
+                                <m:Label text="Global Account Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{obj>displayGlobalAccountName}"
                                     />
+                                </table:template>
+                            </table:Column>
 
-                                    <m:ToolbarSpacer />
-
-                                    <m:Button
-                                        id="btnDownloadUsage"
-                                        text="Download Usage"
-                                        icon="sap-icon://download"
-                                        type="Emphasized"
-                                        press=".onDownloadData"
-                                        class="sapUiTinyMarginEnd"
+                            <table:Column
+                                width="150px"
+                                sortProperty="subaccountName"
+                                filterProperty="subaccountName"
+                            >
+                                <m:Label text="Subaccount Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{obj>displaySubaccountName}"
                                     />
-                                </m:OverflowToolbar>
-                            </table:extension>
-                            <table:columns>
-                                <table:Column
-                                    width="200px"
-                                    sorted="true"
-                                    sortProperty="globalAccountName"
-                                    filterProperty="globalAccountName"
-                                >
-                                    <table:label>
-                                        <m:Label text="Global Account Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text
-                                            text="{obj>globalAccountName}"
-                                        />
-                                    </table:template>
-                                </table:Column>
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="180px"
-                                    sorted="true"
-                                    sortProperty="subaccountName"
-                                    filterProperty="subaccountName"
-                                >
-                                    <table:label>
-                                        <m:Label text="Subaccount Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{obj>subaccountName}" />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="200px"
+                                sortProperty="serviceName"
+                                filterProperty="serviceName"
+                            >
+                                <m:Label text="Service Name" />
+                                <table:template>
+                                    <m:Text text="{obj>displayServiceName}" />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="200px"
-                                    sorted="true"
-                                    sortProperty="reportYearMonth"
-                                    filterProperty="ReportYearMonthFormatted"
-                                >
-                                    <table:label>
-                                        <m:Label text="Report Year Month" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text
-                                            text="{obj>ReportYearMonthFormatted}"
-                                        />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="180px"
+                                sortProperty="metricName"
+                                filterProperty="metricName"
+                            >
+                                <m:Label text="Metric Name" />
+                                <table:template>
+                                    <m:Text text="{obj>metricName}" />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="260px"
-                                    sorted="true"
-                                    sortProperty="serviceName"
-                                    filterProperty="serviceName"
-                                >
-                                    <table:label>
-                                        <m:Label text="Service Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{obj>serviceName}" />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="200px"
+                                sortProperty="reportYearMonth"
+                                filterProperty="ReportYearMonthFormatted"
+                            >
+                                <m:Label text="Report Year Month" />
+                                <table:template>
+                                    <m:Text
+                                        text="{obj>ReportYearMonthFormatted}"
+                                    />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="160px"
-                                    sorted="true"
-                                    sortProperty="plan"
-                                    filterProperty="plan"
-                                >
-                                    <table:label>
-                                        <m:Label text="Plan" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{obj>plan}" />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="150px"
+                                sortProperty="plan"
+                                filterProperty="plan"
+                            >
+                                <m:Label text="Plan" />
+                                <table:template>
+                                    <m:ObjectStatus
+                                        text="{obj>plan}"
+                                        state="{path: 'obj>plan',
+                                            formatter: '.formatPlanState'
+                                            }"
+                                        inverted="{
+                                                path: 'obj>plan',
+                                                formatter: '.formatPlanInverted'
+                                            }"
+                                    />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="160px"
-                                    sorted="true"
-                                    sortProperty="planName"
-                                    filterProperty="planName"
-                                >
-                                    <table:label>
-                                        <m:Label text="Plan Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{obj>planName}" />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="150px"
+                                sortProperty="planName"
+                                filterProperty="planName"
+                            >
+                                <m:Label text="Plan Name" />
+                                <table:template>
+                                    <m:ObjectStatus
+                                        text="{obj>planName}"
+                                        state="{path: 'obj>planName',
+                                            formatter: '.formatPlanState'
+                                            }"
+                                        inverted="{
+                                                path: 'obj>planName',
+                                                formatter: '.formatPlanInverted'
+                                            }"
+                                    />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="260px"
-                                    sorted="true"
-                                    sortProperty="environmentInstanceName"
-                                    filterProperty="environmentInstanceName"
-                                > 
-                                     <table:label>
-                                        <m:Label
-                                            text="Environment Instance Name"
-                                        />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text
-                                            text="{obj>environmentInstanceName}"
-                                        />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="250px"
+                                sortProperty="environmentInstanceName"
+                                filterProperty="environmentInstanceName"
+                            >
+                                <m:Label text="Environment Instance Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{obj>environmentInstanceName}"
+                                    />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="120px"
-                                    sorted="true"
-                                    sortProperty="spaceName"
-                                    filterProperty="spaceName"
-                                >
-                                    <table:label>
-                                        <m:Label text="Space Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{obj>spaceName}" />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="150px"
+                                sortProperty="spaceName"
+                                filterProperty="spaceName"
+                            >
+                                <m:Label text="Space Name" />
+                                <table:template>
+                                    <m:Text text="{obj>spaceName}" />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="180px"
-                                    sorted="true"
-                                    sortProperty="metricName"
-                                    filterProperty="metricName"
-                                >
-                                    <table:label>
-                                        <m:Label text="Metric Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{obj>metricName}" />
-                                    </table:template>
-                                </table:Column>
-
-                                <table:Column
-                                    width="120px"
-                                    sorted="true"
-                                    sortProperty="usage"
-                                    filterProperty="usage"
-                                >
-                                    <table:label>
-                                        <m:Label text="Usage" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{obj>usage}" />
-                                    </table:template>
-                                </table:Column>
-                            </table:columns>
-                        </table:Table>
-                    </m:ScrollContainer>
+                            <table:Column
+                                width="180px"
+                                sortProperty="usage"
+                                filterProperty="usage"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Usage" />
+                                <table:template>
+                                    <m:Text text="{obj>usage}" />
+                                </table:template>
+                            </table:Column>
+                        </table:columns>
+                    </table:Table>
+                    <!-- </m:ScrollContainer> -->
                 </m:IconTabFilter>
                 <m:IconTabFilter
                     text="Cost Analysis"
@@ -492,8 +504,8 @@
                     <m:Panel>
                         <m:headerToolbar>
                             <m:OverflowToolbar>
-                                <core:Icon src="sap-icon://filter" />
-                                <m:Title text="Filters" />
+                                <!-- <core:Icon src="sap-icon://filter" /> -->
+                                <m:Title text="" />
 
                                 <m:ToolbarSpacer />
 
@@ -543,10 +555,11 @@
                         >
                             <m:VBox>
                                 <m:Label text="Global Account" />
-                                <m:MultiComboBox
+                                <m:ComboBox
                                     id="cGlobalAccount"
                                     width="250px"
                                     placeholder="All Accounts"
+                                    selectedKey="{costObj>/defaultGlobalAccount}"
                                     selectionChange=".handleCostSelectionFinish"
                                     items="{path: 'costObj>/costGlobalAccount'}"
                                 >
@@ -554,7 +567,7 @@
                                         key="{costObj>}"
                                         text="{costObj>}"
                                     />
-                                </m:MultiComboBox>
+                                </m:ComboBox>
 
                                 <m:HBox
                                     id="costFilterBox"
@@ -638,19 +651,19 @@
                         </m:HBox>
                         <m:HBox class="sapUiSmallMarginBottom">
                             <m:Text
-                                text="EUR {costObj>/totalCost}"
+                                text="{costObj>/defaultCurrency} {costObj>/totalCost}"
                                 class="text02"
                             />
                         </m:HBox>
-                        <m:HBox>
+                        <!-- <m:HBox>
                             <m:Text
                                 text="Based on {costObj>/costCount} records"
                                 class="text03"
                             />
-                        </m:HBox>
+                        </m:HBox> -->
                     </m:Panel>
 
-                    <m:Panel
+                    <!-- <m:Panel
                         id="costDetailPanel"
                         visible="false"
                     >
@@ -662,239 +675,1064 @@
 
                             <m:Text text="({costObj>/costCount} records)" />
                         </m:HBox>
+                    </m:Panel> -->
+
+                    <m:VBox
+                        id="CostInfoBar"
+                        visible="false"
+                        class="sapUiSmallMarginTop"
+                    >
+                        <m:OverflowToolbar width="100%">
+                            <m:Title
+                                text="Cost Data ({costObj>/costCount})"
+                                level="H4"
+                            />
+                            <m:ToolbarSpacer />
+                            <m:Button
+                                id="btnDownloadCost"
+                                text="Download Cost"
+                                icon="sap-icon://download"
+                                type="Emphasized"
+                                press=".onDownloadData"
+                            />
+                        </m:OverflowToolbar>
+                    </m:VBox>
+
+                    <!-- <m:ScrollContainer
+                        height="330px"
+                        vertical="true"
+                        horizontal="true"
+                    > -->
+                    <table:Table
+                        id="costTable"
+                        rows="{costObj>/getCostData}"
+                        visible="false"
+                        selectionMode="None"
+                        rowsUpdated="onCostTableUpdated"
+                        enableColumnReordering="true"
+                        enableCellFilter="true"
+                        showColumnVisibilityMenu="true"
+                        visibleRowCountMode="Fixed"
+                    >
+                        <table:columns>
+                            <!-- Global Account -->
+                            <table:Column
+                                width="220px"
+                                sortProperty="globalAccountName"
+                                filterProperty="globalAccountName"
+                            >
+                                <m:Label text="Global Account Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>displayGlobalAccountName}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Subaccount -->
+                            <table:Column
+                                width="220px"
+                                sortProperty="subaccountName"
+                                filterProperty="subaccountName"
+                            >
+                                <m:Label text="Subaccount Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>displaySubaccountName}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Service -->
+                            <table:Column
+                                width="220px"
+                                sortProperty="serviceName"
+                                filterProperty="displayServiceName"
+                            >
+                                <m:Label text="Service Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>displayServiceName}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="180px"
+                                sortProperty="metricName"
+                                filterProperty="metricName"
+                            >
+                                <m:Label text="Metric Name" />
+                                <table:template>
+                                    <m:Text text="{costObj>metricName}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="150px"
+                                sortProperty="plan"
+                                filterProperty="plan"
+                            >
+                                <m:Label text="Plan Name" />
+                                <table:template>
+                                    <m:ObjectStatus
+                                        text="{costObj>plan}"
+                                        state="{path: 'costObj>plan',
+                                            formatter: '.formatPlanState'
+                                            }"
+                                        inverted="{
+                                                path: 'costObj>plan',
+                                                formatter: '.formatPlanInverted'
+                                            }"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="160px"
+                                sortProperty="reportYearMonth"
+                                filterProperty="reportYearMonthFormatted"
+                            >
+                                <m:Label text="Report Year Month" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>reportYearMonthFormatted}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="150px"
+                                sortProperty="unitPlural"
+                                filterProperty="unitPlural"
+                            >
+                                <m:Label text="Unit Plural" />
+                                <table:template>
+                                    <m:Text text="{costObj>unitPlural}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="120px"
+                                sortProperty="usage"
+                                filterProperty="usage"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Usage" />
+                                <table:template>
+                                    <m:Text text="{costObj>usage}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="120px"
+                                sortProperty="currency"
+                                filterProperty="currency"
+                            >
+                                <m:Label text="Currency" />
+                                <table:template>
+                                    <m:Text text="{costObj>currency}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="120px"
+                                sortProperty="cost"
+                                filterProperty="cost"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Cost" />
+                                <table:template>
+                                    <m:Text text="{costObj>cost}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="120px"
+                                sortProperty="quota"
+                                filterProperty="quota"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Quota" />
+                                <table:template>
+                                    <m:Text text="{costObj>quota}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="150px"
+                                sortProperty="actualUsage"
+                                filterProperty="actualUsage"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Actual Usage" />
+                                <table:template>
+                                    <m:Text text="{costObj>actualUsage}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="150px"
+                                sortProperty="chargedBlocks"
+                                filterProperty="chargedBlocks"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Charged Blocks" />
+                                <table:template>
+                                    <m:Text text="{costObj>chargedBlocks}" />
+                                </table:template>
+                            </table:Column>
+                        </table:columns>
+                    </table:Table>
+                    <!-- </m:ScrollContainer> -->
+                </m:IconTabFilter>
+
+                <m:IconTabFilter
+                    text="Top 10 Usage"
+                    key="top10Usage"
+                    icon="sap-icon://business-objects-experience"
+                    design="Horizontal"
+                    iconColor="Neutral"
+                >
+                    <m:Panel>
+                        <m:HBox
+                            justifyContent="SpaceBetween"
+                            width="100%"
+                        >
+                            <m:HBox>
+                                <m:Text
+                                    text=""
+                                    class="sapUiSmallMarginBegin"
+                                />
+                            </m:HBox>
+
+                            <m:HBox>
+                                <m:ComboBox
+                                    tooltip="Select Global Account"
+                                    id="uGAccountTop10Usage"
+                                    placeholder="All Global Accounts"
+                                    class="sapUiSmallMarginEnd"
+                                    width="250px"
+                                    items="{path: 'costObj>/aUniqueGlobalAccounts'}"
+                                >
+                                    <core:Item
+                                        key="{costObj>}"
+                                        text="{costObj>}"
+                                    />
+                                </m:ComboBox>
+
+                                <m:HBox>
+                                    <m:Button
+                                        icon="sap-icon://search"
+                                        press="onPressTop10UsageGoButton"
+                                        type="Success"
+                                    />
+                                </m:HBox>
+                            </m:HBox>
+                        </m:HBox>
                     </m:Panel>
 
-                    <m:ScrollContainer
-                        height="450px"
-                        vertical="true"
+                    <m:VBox
+                        id="top10UsageInfoBar"
+                        visible="false"
                         class="sapUiSmallMarginTop"
-                        horizontal="true"
                     >
-                        <table:Table
-                            id="costTable"
-                            rows="{path: 'costObj>/getCostData'}"
-                            visibleRowCount="10"
-                            selectionMode="None"
-                            enableColumnReordering="true"
-                            columnHeaderVisible="true"
-                            visible="false"
-                            enableSelectAll="false"
-                        >
-                            <table:extension>
-                                <m:OverflowToolbar>
-                                    <m:Title
-                                        text="Cost Data"
-                                        level="H4"
+                        <m:OverflowToolbar width="100%">
+                            <m:Title
+                                text="Top 10 Usage Data"
+                                level="H4"
+                            />
+                            <m:ToolbarSpacer />
+                            <m:Button
+                                id="btnDownloadTopUsage"
+                                text="Download Usage"
+                                icon="sap-icon://download"
+                                type="Emphasized"
+                                press=".onDownloadData"
+                            />
+                        </m:OverflowToolbar>
+                    </m:VBox>
+
+                    <!-- <m:ScrollContainer
+                        height="330px"
+                        vertical="true"
+                        horizontal="true"
+                    > -->
+                    <table:Table
+                        id="usageTop10Table"
+                        rows="{costObj>/top10Usage}"
+                        visible="false"
+                        selectionMode="None"
+                        rowsUpdated="onTop10UsageTableUpdated"
+                        enableColumnReordering="true"
+                        enableCellFilter="false"
+                        showColumnVisibilityMenu="true"
+                        visibleRowCountMode="Fixed"
+                    >
+                        <table:columns>
+                            <!-- Global Account -->
+                            <table:Column
+                                width="220px"
+                                sortProperty="globalAccountName"
+                                filterProperty="globalAccountName"
+                            >
+                                <m:Label text="Global Account Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>displayGlobalAccountName}"
                                     />
+                                </table:template>
+                            </table:Column>
 
-                                    <m:ToolbarSpacer />
-
-                                    <m:Button
-                                        id="btnDownloadCost"
-                                        text="Download Cost"
-                                        icon="sap-icon://download"
-                                        type="Emphasized"
-                                        press=".onDownloadData"
-                                        class="sapUiTinyMarginEnd"
+                            <!-- Subaccount -->
+                            <table:Column
+                                width="220px"
+                                sortProperty="subaccountName"
+                                filterProperty="subaccountName"
+                            >
+                                <m:Label text="Subaccount Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>displaySubaccountName}"
                                     />
-                                </m:OverflowToolbar>
-                            </table:extension>
+                                </table:template>
+                            </table:Column>
 
-                            <table:columns>
-                                <table:Column
-                                    width="200px"
-                                    sortProperty="globalAccountName"
-                                    filterProperty="globalAccountName"
-                                    sorted="true"
-                                    sortOrder="Ascending"
-                                >
-                                    <table:label>
-                                        <m:Label text="Global Account Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text
-                                            text="{costObj>globalAccountName}"
-                                        />
-                                    </table:template>
-                                </table:Column>
+                            <!-- Service -->
+                            <table:Column
+                                width="220px"
+                                sortProperty="serviceName"
+                                filterProperty="serviceName"
+                            >
+                                <m:Label text="Service Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>displayServiceName}"
+                                    />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="200px"
-                                    sortProperty="subaccountName"
-                                    sorted="true"
-                                    filterProperty="subaccountName"
-                                >
-                                    <table:label>
-                                        <m:Label text="Subaccount Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text
-                                            text="{costObj>subaccountName}"
-                                        />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="150px"
+                                sortProperty="plan"
+                                filterProperty="plan"
+                            >
+                                <m:Label text="Plan Name" />
+                                <table:template>
+                                    <m:ObjectStatus
+                                        text="{costObj>plan}"
+                                        state="{
+                                            path: 'costObj>plan',
+                                            formatter: '.formatPlanState'
+                                            }"
+                                    />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="160px"
-                                    sortProperty="reportYearMonth"
-                                    sorted="true"
-                                    filterProperty="reportYearMonthFormatted"
-                                >
-                                    <table:label>
-                                        <m:Label text="Report Year Month" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text
-                                            text="{costObj>reportYearMonthFormatted}"
-                                        />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="150px"
+                                sortProperty="reportYearMonth"
+                                filterProperty="reportYearMonthFormatted"
+                            >
+                                <m:Label text="Report Year Month" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>reportYearMonthFormatted}"
+                                    />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="260px"
-                                    sortProperty="serviceName"
-                                    sorted="true"
-                                    filterProperty="serviceName"
-                                >
-                                    <table:label>
-                                        <m:Label text="Service Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{costObj>serviceName}" />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="150px"
+                                sortProperty="metricName"
+                                filterProperty="metricName"
+                            >
+                                <m:Label text="Metric Name" />
+                                <table:template>
+                                    <m:Text text="{costObj>metricName}" />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="150px"
-                                    sortProperty="planName"
-                                    sorted="true"
-                                    filterProperty="planName"
-                                >
-                                    <table:label>
-                                        <m:Label text="Plan Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{costObj>planName}" />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="150px"
+                                sortProperty="unitPlural"
+                                filterProperty="unitPlural"
+                            >
+                                <m:Label text="Unit Plural" />
+                                <table:template>
+                                    <m:Text text="{costObj>unitPlural}" />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="180px"
-                                    sortProperty="metricName"
-                                    sorted="true"
-                                    filterProperty="metricName"
-                                >
-                                    <table:label>
-                                        <m:Label text="Metric Name" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{costObj>metricName}" />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="120px"
+                                sortProperty="usage"
+                                filterProperty="usage"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Usage" />
+                                <table:template>
+                                    <m:Text text="{costObj>usage}" />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="130px"
-                                    sortProperty="unitPlural"
-                                    sorted="true"
-                                    filterProperty="unitPlural"
-                                >
-                                    <table:label>
-                                        <m:Label text="Unit Plural" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{costObj>unitPlural}" />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="120px"
+                                sortProperty="quota"
+                                filterProperty="quota"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="License Quota" />
+                                <table:template>
+                                    <m:Text text="{costObj>quota}" />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="130px"
-                                    sortProperty="usage"
-                                    sorted="true"
-                                    filterProperty="usage"
-                                >
-                                    <table:label>
-                                        <m:Label text="Usage" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{costObj>usage}" />
-                                    </table:template>
-                                </table:Column>
+                            <table:Column
+                                width="150px"
+                                sortProperty="actualUsage"
+                                filterProperty="actualUsage"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Actual Usage" />
+                                <table:template>
+                                    <m:Text text="{costObj>actualUsage}" />
+                                </table:template>
+                            </table:Column>
 
-                                <table:Column
-                                    width="130px"
-                                    sortProperty="currency"
-                                    sorted="true"
-                                    filterProperty="currency"
-                                >
-                                    <table:label>
-                                        <m:Label text="Currency" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{costObj>currency}" />
-                                    </table:template>
-                                </table:Column>
-
-                                <table:Column
-                                    width="130px"
-                                    sortProperty="cost"
-                                    sorted="true"
-                                    filterProperty="cost"
-                                >
-                                    <table:label>
-                                        <m:Label text="Cost" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{costObj>cost}" />
-                                    </table:template>
-                                </table:Column>
-
-                                <table:Column
-                                    width="130px"
-                                    sortProperty="quota"
-                                    sorted="true"
-                                    filterProperty="quota"
-                                >
-                                    <table:label>
-                                        <m:Label text="Quota" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{costObj>quota}" />
-                                    </table:template>
-                                </table:Column>
-
-                                <table:Column
-                                    width="130px"
-                                    sortProperty="actualUsage"
-                                    sorted="true"
-                                    filterProperty="actualUsage"
-                                >
-                                    <table:label>
-                                        <m:Label text="Actual Usage" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text text="{costObj>actualUsage}" />
-                                    </table:template>
-                                </table:Column>
-
-                                <table:Column
-                                    width="150px"
-                                    sortProperty="chargedBlocks"
-                                    sorted="true"
-                                    filterProperty="chargedBlocks"
-                                >
-                                    <table:label>
-                                        <m:Label text="Charged Blocks" />
-                                    </table:label>
-                                    <table:template>
-                                        <m:Text
-                                            text="{costObj>chargedBlocks}"
-                                        />
-                                    </table:template>
-                                </table:Column>
-                            </table:columns>
-                        </table:Table>
-                    </m:ScrollContainer>
+                            <table:Column
+                                width="150px"
+                                sortProperty="chargedBlocks"
+                                filterProperty="chargedBlocks"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Charged Blocks" />
+                                <table:template>
+                                    <m:ObjectStatus
+                                        text="{costObj>chargedBlocks}"
+                                        state="Error"
+                                        class="userStatus"
+                                    />
+                                </table:template>
+                            </table:Column>
+                        </table:columns>
+                    </table:Table>
+                    <!-- </m:ScrollContainer> -->
                 </m:IconTabFilter>
+
+                <m:IconTabFilter
+                    text="Top 10 Cost"
+                    key="top10Cost"
+                    icon="sap-icon://money-bills"
+                    design="Horizontal"
+                    iconColor="Negative"
+                >
+                    <m:Panel>
+                        <m:HBox
+                            justifyContent="SpaceBetween"
+                            width="100%"
+                        >
+                            <m:HBox>
+                                <m:Text
+                                    text=""
+                                    class="sapUiSmallMarginBegin"
+                                />
+                            </m:HBox>
+
+                            <m:HBox>
+                                <m:ComboBox
+                                    tooltip="Select Global Account"
+                                    id="uGAccountTop10Cost"
+                                    placeholder="All Global Accounts"
+                                    class="sapUiSmallMarginEnd"
+                                    width="250px"
+                                    items="{path: 'costObj>/aUniqueGlobalAccounts'}"
+                                >
+                                    <core:Item
+                                        key="{costObj>}"
+                                        text="{costObj>}"
+                                    />
+                                </m:ComboBox>
+
+                                <m:HBox>
+                                    <m:Button
+                                        icon="sap-icon://search"
+                                        press="onPressTop10CostGoButton"
+                                        type="Success"
+                                    />
+                                </m:HBox>
+                            </m:HBox>
+                        </m:HBox>
+                    </m:Panel>
+
+                    <m:VBox
+                        id="top10CostInfoBar"
+                        visible="false"
+                        class="sapUiSmallMarginTop"
+                    >
+                        <m:OverflowToolbar width="100%">
+                            <m:Title
+                                text="Top 10 Cost Data"
+                                level="H4"
+                            />
+
+                            <m:ToolbarSpacer />
+                            <m:Button
+                                id="btnDownloadTopCost"
+                                text="Download Usage"
+                                icon="sap-icon://download"
+                                type="Emphasized"
+                                press=".onDownloadData"
+                            />
+                        </m:OverflowToolbar>
+                    </m:VBox>
+
+                    <!-- <m:ScrollContainer
+                        height="330px"
+                        vertical="true"
+                        horizontal="true"
+                    > -->
+                    <table:Table
+                        id="costTop10Table"
+                        rows="{costObj>/top10Cost}"
+                        visible="false"
+                        rowsUpdated="onTop10CostTableUpdated"
+                        selectionMode="None"
+                        enableColumnReordering="true"
+                        showColumnVisibilityMenu="true"
+                        visibleRowCountMode="Fixed"
+                    >
+                        <table:columns>
+                            <!-- Global Account -->
+                            <table:Column
+                                width="220px"
+                                sortProperty="globalAccountName"
+                                filterProperty="globalAccountName"
+                            >
+                                <m:Label text="Global Account Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>displayGlobalAccountName}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Subaccount -->
+                            <table:Column
+                                width="220px"
+                                sortProperty="subaccountName"
+                                filterProperty="subaccountName"
+                            >
+                                <m:Label text="Subaccount Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>displaySubaccountName}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Service -->
+                            <table:Column
+                                width="200px"
+                                sortProperty="serviceName"
+                                filterProperty="serviceName"
+                            >
+                                <m:Label text="Service Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>displayServiceName}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Plan -->
+                            <table:Column
+                                width="180px"
+                                sortProperty="plan"
+                                filterProperty="plan"
+                            >
+                                <m:Label text="Plan Name" />
+                                <table:template>
+                                    <m:ObjectStatus
+                                        text="{costObj>plan}"
+                                        state="{
+                                            path: 'costObj>plan',
+                                            formatter: '.formatPlanState'
+                                             }"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Report Month -->
+                            <table:Column
+                                width="150px"
+                                sortProperty="reportYearMonth"
+                                filterProperty="reportYearMonthFormatted"
+                            >
+                                <m:Label text="Report Year Month" />
+                                <table:template>
+                                    <m:Text
+                                        text="{costObj>reportYearMonthFormatted}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Metric -->
+                            <table:Column
+                                width="180px"
+                                sortProperty="metricName"
+                                filterProperty="metricName"
+                            >
+                                <m:Label text="Metric Name" />
+                                <table:template>
+                                    <m:Text text="{costObj>metricName}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Unit -->
+                            <table:Column
+                                width="120px"
+                                sortProperty="unitPlural"
+                                filterProperty="unitPlural"
+                            >
+                                <m:Label text="Unit Plural" />
+                                <table:template>
+                                    <m:Text text="{costObj>unitPlural}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Currency -->
+                            <table:Column
+                                width="100px"
+                                sortProperty="currency"
+                                filterProperty="currency"
+                            >
+                                <m:Label text="Currency" />
+                                <table:template>
+                                    <m:Text text="{costObj>currency}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Cost -->
+                            <table:Column
+                                width="120px"
+                                sortProperty="cost"
+                                filterProperty="cost"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Cost" />
+                                <table:template>
+                                    <m:ObjectStatus
+                                        text="{costObj>cost}"
+                                        state="Error"
+                                        class="userStatus"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Quota -->
+                            <table:Column
+                                width="120px"
+                                sortProperty="quota"
+                                filterProperty="quota"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="License Quota" />
+                                <table:template>
+                                    <m:Text text="{costObj>quota}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Charged Blocks -->
+                            <table:Column
+                                width="120px"
+                                sortProperty="chargedBlocks"
+                                filterProperty="chargedBlocks"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Charged Blocks" />
+                                <table:template>
+                                    <m:Text text="{costObj>chargedBlocks}" />
+                                </table:template>
+                            </table:Column>
+                        </table:columns>
+                    </table:Table>
+                    <!-- </m:ScrollContainer> -->
+                </m:IconTabFilter>
+                <m:IconTabFilter
+                    text="Space"
+                    key="space"
+                    icon="sap-icon://e-learning"
+                    design="Horizontal"
+                    iconColor="Critical"
+                >
+                    <m:Panel class="sapUiSmallMarginBottom">
+                        <m:HBox
+                            justifyContent="SpaceBetween"
+                            width="100%"
+                        >
+                            <m:HBox>
+                                <m:Text
+                                    text=""
+                                    class="sapUiSmallMarginBegin"
+                                />
+                            </m:HBox>
+
+                            <m:HBox>
+                                <m:ComboBox
+                                    tooltip="Select Global Account"
+                                    id="uGAccountSpaces"
+                                    placeholder="All Global Accounts"
+                                    class="sapUiSmallMarginEnd"
+                                    width="250px"
+                                    items="{path: 'spaceDataModel>/uniqueSpaceGA'}"
+                                >
+                                    <core:Item
+                                        key="{spaceDataModel>}"
+                                        text="{spaceDataModel>}"
+                                    />
+                                </m:ComboBox>
+
+                                <m:HBox>
+                                    <m:Button
+                                        icon="sap-icon://search"
+                                        press="onPressSpaceGoButton"
+                                        type="Success"
+                                    />
+                                </m:HBox>
+                            </m:HBox>
+                        </m:HBox>
+                    </m:Panel>
+
+                    <m:Panel
+                        id="spaceInfoCard"
+                        visible="false"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <m:HBox
+                            wrap="Wrap"
+                            width="100%"
+                            class="tileContainer"
+                            justifyContent="SpaceBetween"
+                        >
+                            <!-- Apps -->
+                            <m:VBox class="customTile appsTile">
+                                <m:Text
+                                    text="Apps"
+                                    class="tileHeader"
+                                />
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://line-charts"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{spaceDataModel>/iApp}"
+                                        class="tileValue"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+
+                            <!-- Running -->
+                            <m:VBox class="customTile runningTile">
+                                <m:Text
+                                    text="Running"
+                                    class="tileHeader"
+                                />
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://busy"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{spaceDataModel>/iStarted}"
+                                        class="tileValue"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+
+                            <!-- Stopped -->
+                            <m:VBox class="customTile stopTile">
+                                <m:Text
+                                    text="Stopped"
+                                    class="tileHeader"
+                                />
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://stop"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{spaceDataModel>/iStopped}"
+                                        class="tileValue"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+
+                            <!-- Error -->
+                            <m:VBox class="customTile errorTile">
+                                <m:Text
+                                    text="Error"
+                                    class="tileHeader"
+                                />
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://message-error"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{spaceDataModel>/iError}"
+                                        class="tileValue"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+
+                            <m:VBox class="customTile memoryTile">
+                                <m:Text
+                                    text="Total Apps Memory"
+                                    class="tileHeader"
+                                />
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://cloud"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{spaceDataModel>/iMemoryConsume}"
+                                        class="tileValue"
+                                    />
+                                    <m:Text
+                                        text="GB"
+                                        class="mbValue"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+
+                            <m:VBox class="customTile runningMemoryTile">
+                                <m:Text
+                                    text="Running memory"
+                                    class="tileHeader"
+                                />
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://lateness"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{spaceDataModel>/iRunningMemoryConsume}"
+                                        class="tileValue"
+                                    />
+
+                                    <m:Text
+                                        text="GB"
+                                        class="mbValue"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+                        </m:HBox>
+                    </m:Panel>
+                    <table:Table
+                        id="spaceTable"
+                        selectionMode="None"
+                        visible="false"
+                        rowsUpdated="onSpaceModelDataUpdated"
+                        rows="{spaceDataModel>/spaceData}"
+                        ariaLabelledBy="title"
+                        enableColumnReordering="true"
+                        showColumnVisibilityMenu="true"
+                        visibleRowCountMode="Fixed"
+                    >
+                        <table:extension>
+                            <m:OverflowToolbar style="Clear">
+                                <m:Title
+                                    id="title"
+                                    text="Space Data"
+                                />
+                                <m:ToolbarSpacer />
+                                <m:Button
+                                    id="btnDownloadSpace"
+                                    text="Download Space"
+                                    icon="sap-icon://download"
+                                    type="Emphasized"
+                                    press=".onDownloadData"
+                                />
+                            </m:OverflowToolbar>
+                        </table:extension>
+                        <table:columns>
+                            <table:Column
+                                filterProperty="org_name"
+                                sortProperty="org_name"
+                                width="350px"
+                            >
+                                <m:Label text="ORG Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{spaceDataModel>displayorg_name}"
+                                        wrapping="true"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            <table:Column
+                                filterProperty="space_name"
+                                sortProperty="space_name"
+                                width="150px"
+                            >
+                                <m:Label text="Space Name" />
+                                <table:template>
+                                    <m:Text
+                                        text="{spaceDataModel>displayspace_name}"
+                                        wrapping="true"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            <table:Column
+                                sortProperty="space_created_at"
+                                filterProperty="space_created_at01"
+                                width="170px"
+                            >
+                                <m:Label text="Space Created At" />
+                                <table:template>
+                                    <m:Text
+                                        wrapping="true"
+                                        text="{spaceDataModel>space_created_at01}"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            <table:Column
+                                filterProperty="space_updated_at01"
+                                sortProperty="space_updated_at"
+                                width="170px"
+                            >
+                                <m:Label text="Space Updated At" />
+                                <table:template>
+                                    <m:Label
+                                        wrapping="true"
+                                        text="{spaceDataModel>space_updated_at01}"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            <table:Column
+                                filterProperty="app_name"
+                                sortProperty="app_name"
+                                width="250px"
+                            >
+                                <m:Label text=" Applications" />
+                                <table:template>
+                                    <m:Text
+                                        text="{spaceDataModel>app_name}"
+                                        wrapping="true"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                filterProperty="state"
+                                sortProperty="state"
+                                width="150px"
+                            >
+                                <m:Label text="State" />
+                                <table:template>
+                                    <m:ObjectStatus
+                                        text="{spaceDataModel>state}"
+                                        class="userStatus"
+                                        state="{
+                                            path: 'spaceDataModel>state',
+                                            formatter: '.formatStateColor'
+                                            }"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                filterProperty="process_created_at01"
+                                sortProperty="process_created_at"
+                                width="170px"
+                            >
+                                <m:Label text="Process Created At" />
+                                <table:template>
+                                    <m:Text
+                                        text="{spaceDataModel>process_created_at01}"
+                                        wrapping="true"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            <table:Column
+                                filterProperty="process_updated_at01"
+                                sortProperty="process_updated_at"
+                                width="170px"
+                            >
+                                <m:Label text="Process Updated At" />
+                                <table:template>
+                                    <m:Text
+                                        text="{spaceDataModel>process_updated_at01}"
+                                        wrapping="true"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            <table:Column
+                                filterProperty="instances"
+                                sortProperty="instances"
+                                width="130px"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Instances" />
+                                <table:template>
+                                    <m:Text
+                                        text="{spaceDataModel>instances}"
+                                        wrapping="true"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            <table:Column
+                                filterProperty="memory_in_mb"
+                                sortProperty="memory_in_mb"
+                                width="130px"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Memory In MB" />
+                                <table:template>
+                                    <m:Text
+                                        text="{spaceDataModel>memory_in_mb}"
+                                        wrapping="true"
+                                    />
+                                </table:template>
+                            </table:Column>
+                            <table:Column
+                                filterProperty="disk_in_mb"
+                                sortProperty="disk_in_mb"
+                                width="130px"
+                                filterType="sap.ui.model.type.Integer"
+                            >
+                                <m:Label text="Disk In MB" />
+                                <table:template>
+                                    <m:Text
+                                        text="{spaceDataModel>disk_in_mb}"
+                                        wrapping="true"
+                                    />
+                                </table:template>
+                            </table:Column>
+                        </table:columns>
+                    </table:Table>
+                </m:IconTabFilter>
+
                 <m:IconTabFilter
                     text="Reporting"
                     key="reporting"
@@ -914,31 +1752,59 @@
                                 />
                             </m:HBox>
                             <m:HBox>
-                                <m:SegmentedButton
-                                    id="analyticsSegment"
-                                    selectedKey="usage"
-                                    select="onSegmentedButtonSelect"
-                                >
-                                    <m:items>
-                                        <m:SegmentedButtonItem
-                                            text="Usage Analytics"
-                                            key="usage"
-                                            width="180px"
+                                <m:HBox>
+                                    <m:SegmentedButton
+                                        id="analyticsSegment"
+                                        selectedKey="usage"
+                                        class="sapUiSmallMarginBegin sapUiSmallMarginEnd"
+                                        select="onSegmentedButtonSelect"
+                                    >
+                                        <m:items>
+                                            <m:SegmentedButtonItem
+                                                text="Usage Analytics"
+                                                key="usage"
+                                                width="140px"
+                                            />
+                                            <m:SegmentedButtonItem
+                                                text="Cost Analytics"
+                                                key="cost"
+                                                width="140px"
+                                            />
+                                        </m:items>
+                                    </m:SegmentedButton>
+                                </m:HBox>
+
+                                <m:HBox>
+                                    <m:ComboBox
+                                        tooltip="Select Global Account"
+                                        id="uGAccountChart"
+                                        placeholder="All Global Accounts"
+                                        class="sapUiSmallMarginEnd"
+                                        selectedItem=".handleUsageSelectionFinish"
+                                        width="250px"
+                                        items="{path: 'obj>/uniqueGlobalAccountsChart'}"
+                                    >
+                                        <core:Item
+                                            key="{obj>}"
+                                            text="{obj>}"
                                         />
-                                        <m:SegmentedButtonItem
-                                            text="Cost Analytics"
-                                            key="cost"
-                                            width="180px"
-                                        />
-                                    </m:items>
-                                </m:SegmentedButton>
+                                    </m:ComboBox>
+                                </m:HBox>
+
+                                <m:HBox>
+                                    <m:Button
+                                        icon="sap-icon://search"
+                                        press="onPressChartGoButton"
+                                        type="Success"
+                                    />
+                                </m:HBox>
                             </m:HBox>
                         </m:HBox>
                     </m:Panel>
 
                     <m:VBox
                         id="usageGraphBox"
-                        visible="true"
+                        visible="false"
                     >
                         <m:HBox
                             width="100%"
@@ -946,143 +1812,200 @@
                             class="sapUiMediumMarginTop"
                             renderType="Bare"
                         >
-                            <!-- Left Chart: Top Services by Usage -->
                             <m:VBox
                                 width="48%"
                                 height="100%"
                             >
-                                <chart:ChartContainer
-                                    id="usageChartContainer"
-                                    showFullScreen="true"
-                                    showPersonalization="false"
-                                    autoAdjustHeight="false"
-                                    showSelectionDetails="true"
-                                    title="Top Services by Usage"
-                                    width="100%"
-                                >
-                                    <chart:content>
-                                        <chart:ChartContainerContent>
-                                            <chart:content>
-                                                <viz:VizFrame
-                                                    id="usageChart"
-                                                    vizType="column"
-                                                    width="100%"
-                                                    height="500px"
-                                                    uiConfig="{applicationSet:'fiori'}"
-                                                    vizProperties='{
-                                "categoryAxis": {
-                                    "label": { "rotation": -45, "visible": true }
-                                },
-                                "plotArea": { "dataLabel": { "visible": true } }
-                            }'
-                                                >
-                                                    <viz:dataset>
-                                                        <viz.data:FlattenedDataset
-                                                            data="{obj>/usageChartData}"
-                                                        >
-                                                            <viz.data:dimensions
+                                <m:Panel>
+                                    <m:HBox
+                                        width="100%"
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Center"
+                                    >
+                                        <m:Title
+                                            text="Top Services by Usage"
+                                            level="H4"
+                                        />
+
+                                        <m:Select
+                                            width="150px"
+                                            id="usageChartContainerSelection"
+                                            selectedKey="column"
+                                            change="onChartTypeChange"
+                                            items="{
+                                            path: 'obj>/chartTypes'
+                                                 }"
+                                        >
+                                            <core:Item
+                                                key="{obj>key}"
+                                                text="{obj>text}"
+                                            />
+                                        </m:Select>
+                                    </m:HBox>
+
+                                    <chart:ChartContainer
+                                        id="usageChartContainer"
+                                        showFullScreen="true"
+                                        showPersonalization="false"
+                                        autoAdjustHeight="false"
+                                        showSelectionDetails="true"
+                                        width="100%"
+                                    >
+                                        <chart:content>
+                                            <chart:ChartContainerContent>
+                                                <chart:content>
+                                                    <viz:VizFrame
+                                                        id="usageChart"
+                                                        vizType="column"
+                                                        width="100%"
+                                                        height="500px"
+                                                        uiConfig="{applicationSet:'fiori'}"
+                                                        vizProperties='{
+                                                        "categoryAxis": {
+                                                         "label": { "rotation": -45, "visible": true }
+                                                        },
+                                                            "plotArea": {
+                                                             "dataLabel": { "visible": true }
+                                                        }
+                                                            }'
+                                                    >
+                                                        <viz:dataset>
+                                                            <viz.data:FlattenedDataset
+                                                                data="{obj>/usageChartData}"
                                                             >
-                                                                <viz.data:DimensionDefinition
-                                                                    name="Service"
-                                                                    value="{obj>ServiceName}"
-                                                                />
-                                                            </viz.data:dimensions>
-                                                            <viz.data:measures>
-                                                                <viz.data:MeasureDefinition
-                                                                    name="Total Usage"
-                                                                    value="{obj>TotalUsage}"
-                                                                />
-                                                            </viz.data:measures>
-                                                        </viz.data:FlattenedDataset>
-                                                    </viz:dataset>
-                                                    <viz:feeds>
-                                                        <viz.feeds:FeedItem
-                                                            uid="valueAxis"
-                                                            type="Measure"
-                                                            values="Total Usage"
-                                                        />
-                                                        <viz.feeds:FeedItem
-                                                            uid="categoryAxis"
-                                                            type="Dimension"
-                                                            values="Service"
-                                                        />
-                                                    </viz:feeds>
-                                                </viz:VizFrame>
-                                            </chart:content>
-                                        </chart:ChartContainerContent>
-                                    </chart:content>
-                                </chart:ChartContainer>
+                                                                <viz.data:dimensions
+                                                                >
+                                                                    <viz.data:DimensionDefinition
+                                                                        name="Service"
+                                                                        value="{obj>ServiceName}"
+                                                                    />
+                                                                </viz.data:dimensions>
+
+                                                                <viz.data:measures
+                                                                >
+                                                                    <viz.data:MeasureDefinition
+                                                                        name="Total Usage"
+                                                                        value="{obj>TotalUsage}"
+                                                                    />
+                                                                </viz.data:measures>
+                                                            </viz.data:FlattenedDataset>
+                                                        </viz:dataset>
+
+                                                        <viz:feeds>
+                                                            <viz.feeds:FeedItem
+                                                                uid="valueAxis"
+                                                                type="Measure"
+                                                                values="Total Usage"
+                                                            />
+                                                            <viz.feeds:FeedItem
+                                                                uid="categoryAxis"
+                                                                type="Dimension"
+                                                                values="Service"
+                                                            />
+                                                        </viz:feeds>
+                                                    </viz:VizFrame>
+                                                </chart:content>
+                                            </chart:ChartContainerContent>
+                                        </chart:content>
+                                    </chart:ChartContainer>
+                                </m:Panel>
                             </m:VBox>
 
-                            <!-- Right Chart: Usage by Subaccount -->
                             <m:VBox
                                 width="48%"
                                 height="100%"
                             >
-                                <chart:ChartContainer
-                                    id="usageSubaccountChartContainer"
-                                    showFullScreen="true"
-                                    showPersonalization="false"
-                                    autoAdjustHeight="false"
-                                    showSelectionDetails="true"
-                                    title="Usage by Subaccount"
-                                    width="100%"
-                                >
-                                    <chart:content>
-                                        <chart:ChartContainerContent>
-                                            <chart:content>
-                                                <viz:VizFrame
-                                                    id="usageSubaccountPieChart"
-                                                    vizType="pie"
-                                                    width="100%"
-                                                    height="500px"
-                                                    uiConfig="{applicationSet:'fiori'}"
-                                                    vizProperties='{
-                                "plotArea": { 
-                                    "dataLabel": { 
+                                <m:Panel>
+                                    <m:HBox
+                                        width="100%"
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Center"
+                                    >
+                                        <m:Title
+                                            text="Usage by Subaccount"
+                                            level="H4"
+                                        />
+
+                                        <m:Select
+                                            width="150px"
+                                            id="usageSubaccountChartContainerSelection"
+                                            selectedKey="pie"
+                                            change="onChartTypeChange"
+                                            items="{
+                                            path: 'obj>/chartTypes'
+                                                 }"
+                                        >
+                                            <core:Item
+                                                key="{obj>key}"
+                                                text="{obj>text}"
+                                            />
+                                        </m:Select>
+                                    </m:HBox>
+                                    <chart:ChartContainer
+                                        id="usageSubaccountChartContainer"
+                                        showFullScreen="true"
+                                        showPersonalization="false"
+                                        autoAdjustHeight="false"
+                                        showSelectionDetails="true"
+                                        width="100%"
+                                    >
+                                        <chart:content>
+                                            <chart:ChartContainerContent>
+                                                <chart:content>
+                                                    <viz:VizFrame
+                                                        id="usageSubaccountPieChart"
+                                                        vizType="pie"
+                                                        width="100%"
+                                                        height="500px"
+                                                        uiConfig="{applicationSet:'fiori'}"
+                                                        vizProperties='{
+                                        "plotArea": { 
+                                        "dataLabel": { 
                                         "visible": true,
                                         "type": "percentage"
-                                    } 
-                                },
-                                "legend": { "visible": true }
-                            }'
-                                                >
-                                                    <viz:dataset>
-                                                        <viz.data:FlattenedDataset
-                                                            data="{obj>/usageSubaccountChart}"
-                                                        >
-                                                            <viz.data:dimensions
+                                        } 
+                                        },
+                                        "legend": { "visible": true }
+                                            }'
+                                                    >
+                                                        <viz:dataset>
+                                                            <viz.data:FlattenedDataset
+                                                                data="{obj>/usageSubaccountChart}"
                                                             >
-                                                                <viz.data:DimensionDefinition
-                                                                    name="Subaccount"
-                                                                    value="{obj>SubaccountName}"
-                                                                />
-                                                            </viz.data:dimensions>
-                                                            <viz.data:measures>
-                                                                <viz.data:MeasureDefinition
-                                                                    name="Usage (%)"
-                                                                    value="{obj>Usage}"
-                                                                />
-                                                            </viz.data:measures>
-                                                        </viz.data:FlattenedDataset>
-                                                    </viz:dataset>
-                                                    <viz:feeds>
-                                                        <viz.feeds:FeedItem
-                                                            uid="size"
-                                                            type="Measure"
-                                                            values="Usage (%)"
-                                                        />
-                                                        <viz.feeds:FeedItem
-                                                            uid="color"
-                                                            type="Dimension"
-                                                            values="Subaccount"
-                                                        />
-                                                    </viz:feeds>
-                                                </viz:VizFrame>
-                                            </chart:content>
-                                        </chart:ChartContainerContent>
-                                    </chart:content>
-                                </chart:ChartContainer>
+                                                                <viz.data:dimensions
+                                                                >
+                                                                    <viz.data:DimensionDefinition
+                                                                        name="Subaccount"
+                                                                        value="{obj>SubaccountName}"
+                                                                    />
+                                                                </viz.data:dimensions>
+                                                                <viz.data:measures
+                                                                >
+                                                                    <viz.data:MeasureDefinition
+                                                                        name="Usage (%)"
+                                                                        value="{obj>Usage}"
+                                                                    />
+                                                                </viz.data:measures>
+                                                            </viz.data:FlattenedDataset>
+                                                        </viz:dataset>
+                                                        <viz:feeds>
+                                                            <viz.feeds:FeedItem
+                                                                uid="size"
+                                                                type="Measure"
+                                                                values="Usage (%)"
+                                                            />
+                                                            <viz.feeds:FeedItem
+                                                                uid="color"
+                                                                type="Dimension"
+                                                                values="Subaccount"
+                                                            />
+                                                        </viz:feeds>
+                                                    </viz:VizFrame>
+                                                </chart:content>
+                                            </chart:ChartContainerContent>
+                                        </chart:content>
+                                    </chart:ChartContainer>
+                                </m:Panel>
                             </m:VBox>
                         </m:HBox>
 
@@ -1096,135 +2019,191 @@
                                 width="48%"
                                 height="100%"
                             >
-                                <chart:ChartContainer
-                                    id="monthlyUsageTrendContainer"
-                                    showFullScreen="true"
-                                    showPersonalization="true"
-                                    autoAdjustHeight="true"
-                                    title="Monthly Usage Trend"
-                                    width="100%"
-                                >
-                                    <chart:content>
-                                        <chart:ChartContainerContent
-                                            icon="sap-icon://line-chart"
-                                            title="Monthly Usage Trend"
+                                <m:Panel>
+                                    <m:HBox
+                                        width="100%"
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Center"
+                                    >
+                                        <m:Title
+                                            text="Monthly Usage Trend"
+                                            level="H4"
+                                        />
+
+                                        <m:Select
+                                            width="150px"
+                                            id="monthlyUsageTrendContainerSelection"
+                                            selectedKey="line"
+                                            change="onChartTypeChange"
+                                            items="{
+                                            path: 'obj>/chartTypes'
+                                                 }"
                                         >
-                                            <chart:content>
-                                                <viz:VizFrame
-                                                    id="monthlyUsageTrendChart"
-                                                    vizType="line"
-                                                    width="100%"
-                                                    height="500px"
-                                                    uiConfig="{applicationSet:'fiori'}"
-                                                    vizProperties='{
-                                "plotArea": { "dataLabel": { "visible": true }},
-                                "valueAxis": { "title": { "visible": true, "text": "Total Usage" }},
-                                "categoryAxis": { "title": { "visible": true, "text": "Month" }}
-                            }'
-                                                >
-                                                    <viz:dataset>
-                                                        <viz.data:FlattenedDataset
-                                                            data="{obj>/monthlyUsageTrendChart}"
-                                                        >
-                                                            <viz.data:dimensions
+                                            <core:Item
+                                                key="{obj>key}"
+                                                text="{obj>text}"
+                                            />
+                                        </m:Select>
+                                    </m:HBox>
+
+                                    <chart:ChartContainer
+                                        id="monthlyUsageTrendContainer"
+                                        showFullScreen="true"
+                                        showPersonalization="true"
+                                        autoAdjustHeight="true"
+                                        showSelectionDetails="true"
+                                        width="100%"
+                                    >
+                                        <chart:content>
+                                            <chart:ChartContainerContent
+                                                icon="sap-icon://line-chart"
+                                                title="Monthly Usage Trend"
+                                            >
+                                                <chart:content>
+                                                    <viz:VizFrame
+                                                        id="monthlyUsageTrendChart"
+                                                        vizType="line"
+                                                        width="100%"
+                                                        height="500px"
+                                                        uiConfig="{applicationSet:'fiori'}"
+                                                        vizProperties='{
+                                        "plotArea": { "dataLabel": { "visible": true }},
+                                        "valueAxis": { "title": { "visible": true, "text": "Total Usage" }},
+                                            "categoryAxis": { "title": { "visible": true, "text": "Month" }}
+                                            }'
+                                                    >
+                                                        <viz:dataset>
+                                                            <viz.data:FlattenedDataset
+                                                                data="{obj>/monthlyUsageTrendChart}"
                                                             >
-                                                                <viz.data:DimensionDefinition
-                                                                    name="Month"
-                                                                    value="{obj>Month}"
-                                                                />
-                                                            </viz.data:dimensions>
-                                                            <viz.data:measures>
-                                                                <viz.data:MeasureDefinition
-                                                                    name="Total Usage"
-                                                                    value="{obj>TotalUsage}"
-                                                                />
-                                                            </viz.data:measures>
-                                                        </viz.data:FlattenedDataset>
-                                                    </viz:dataset>
-                                                    <viz:feeds>
-                                                        <viz.feeds:FeedItem
-                                                            uid="valueAxis"
-                                                            type="Measure"
-                                                            values="Total Usage"
-                                                        />
-                                                        <viz.feeds:FeedItem
-                                                            uid="categoryAxis"
-                                                            type="Dimension"
-                                                            values="Month"
-                                                        />
-                                                    </viz:feeds>
-                                                </viz:VizFrame>
-                                            </chart:content>
-                                        </chart:ChartContainerContent>
-                                    </chart:content>
-                                </chart:ChartContainer>
+                                                                <viz.data:dimensions
+                                                                >
+                                                                    <viz.data:DimensionDefinition
+                                                                        name="Month"
+                                                                        value="{obj>Month}"
+                                                                    />
+                                                                </viz.data:dimensions>
+                                                                <viz.data:measures
+                                                                >
+                                                                    <viz.data:MeasureDefinition
+                                                                        name="Total Usage"
+                                                                        value="{obj>TotalUsage}"
+                                                                    />
+                                                                </viz.data:measures>
+                                                            </viz.data:FlattenedDataset>
+                                                        </viz:dataset>
+                                                        <viz:feeds>
+                                                            <viz.feeds:FeedItem
+                                                                uid="valueAxis"
+                                                                type="Measure"
+                                                                values="Total Usage"
+                                                            />
+                                                            <viz.feeds:FeedItem
+                                                                uid="categoryAxis"
+                                                                type="Dimension"
+                                                                values="Month"
+                                                            />
+                                                        </viz:feeds>
+                                                    </viz:VizFrame>
+                                                </chart:content>
+                                            </chart:ChartContainerContent>
+                                        </chart:content>
+                                    </chart:ChartContainer>
+                                </m:Panel>
                             </m:VBox>
 
                             <m:VBox
                                 width="48%"
                                 height="100%"
                             >
-                                <chart:ChartContainer
-                                    id="spaceUsageContainer"
-                                    showFullScreen="true"
-                                    showPersonalization="false"
-                                    autoAdjustHeight="false"
-                                    showSelectionDetails="true"
-                                    title="Space Distribution"
-                                    width="100%"
-                                >
-                                    <chart:content>
-                                        <chart:ChartContainerContent
-                                            title="Space Distribution"
+                                <m:Panel>
+                                    <m:HBox
+                                        width="100%"
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Center"
+                                    >
+                                        <m:Title
+                                            text="Space Distribution"
+                                            level="H4"
+                                        />
+
+                                        <m:Select
+                                            width="150px"
+                                            id="spaceUsageContainerSelection"
+                                            selectedKey="pie"
+                                            change="onChartTypeChange"
+                                            items="{
+                                            path: 'obj>/chartTypes'
+                                                 }"
                                         >
-                                            <chart:content>
-                                                <viz:VizFrame
-                                                    id="spaceUsagePieChart"
-                                                    vizType="pie"
-                                                    width="100%"
-                                                    height="500px"
-                                                    uiConfig="{applicationSet:'fiori'}"
-                                                    vizProperties='{
-                                "plotArea": { "dataLabel": { "visible": true, "type": "percentage" }},
-                                "legend": { "visible": true }
-                            }'
-                                                >
-                                                    <viz:dataset>
-                                                        <viz.data:FlattenedDataset
-                                                            data="{obj>/spaceUsageChart}"
-                                                        >
-                                                            <viz.data:dimensions
+                                            <core:Item
+                                                key="{obj>key}"
+                                                text="{obj>text}"
+                                            />
+                                        </m:Select>
+                                    </m:HBox>
+                                    <chart:ChartContainer
+                                        id="spaceUsageContainer"
+                                        showFullScreen="true"
+                                        showPersonalization="false"
+                                        autoAdjustHeight="false"
+                                        showSelectionDetails="true"
+                                        width="100%"
+                                    >
+                                        <chart:content>
+                                            <chart:ChartContainerContent
+                                                title="Space Distribution"
+                                            >
+                                                <chart:content>
+                                                    <viz:VizFrame
+                                                        id="spaceUsagePieChart"
+                                                        vizType="pie"
+                                                        width="100%"
+                                                        height="500px"
+                                                        uiConfig="{applicationSet:'fiori'}"
+                                                        vizProperties='{
+                                                    "plotArea": { "dataLabel": { "visible": true, "type": "percentage" }},
+                                                "legend": { "visible": true }
+                                                }'
+                                                    >
+                                                        <viz:dataset>
+                                                            <viz.data:FlattenedDataset
+                                                                data="{obj>/spaceUsageChart}"
                                                             >
-                                                                <viz.data:DimensionDefinition
-                                                                    name="Space"
-                                                                    value="{obj>SpaceName}"
-                                                                />
-                                                            </viz.data:dimensions>
-                                                            <viz.data:measures>
-                                                                <viz.data:MeasureDefinition
-                                                                    name="Usage"
-                                                                    value="{obj>Usage}"
-                                                                />
-                                                            </viz.data:measures>
-                                                        </viz.data:FlattenedDataset>
-                                                    </viz:dataset>
-                                                    <viz:feeds>
-                                                        <viz.feeds:FeedItem
-                                                            uid="size"
-                                                            type="Measure"
-                                                            values="Usage"
-                                                        />
-                                                        <viz.feeds:FeedItem
-                                                            uid="color"
-                                                            type="Dimension"
-                                                            values="Space"
-                                                        />
-                                                    </viz:feeds>
-                                                </viz:VizFrame>
-                                            </chart:content>
-                                        </chart:ChartContainerContent>
-                                    </chart:content>
-                                </chart:ChartContainer>
+                                                                <viz.data:dimensions
+                                                                >
+                                                                    <viz.data:DimensionDefinition
+                                                                        name="Space"
+                                                                        value="{obj>SpaceName}"
+                                                                    />
+                                                                </viz.data:dimensions>
+                                                                <viz.data:measures
+                                                                >
+                                                                    <viz.data:MeasureDefinition
+                                                                        name="Usage"
+                                                                        value="{obj>Usage}"
+                                                                    />
+                                                                </viz.data:measures>
+                                                            </viz.data:FlattenedDataset>
+                                                        </viz:dataset>
+                                                        <viz:feeds>
+                                                            <viz.feeds:FeedItem
+                                                                uid="size"
+                                                                type="Measure"
+                                                                values="Usage"
+                                                            />
+                                                            <viz.feeds:FeedItem
+                                                                uid="color"
+                                                                type="Dimension"
+                                                                values="Space"
+                                                            />
+                                                        </viz:feeds>
+                                                    </viz:VizFrame>
+                                                </chart:content>
+                                            </chart:ChartContainerContent>
+                                        </chart:content>
+                                    </chart:ChartContainer>
+                                </m:Panel>
                             </m:VBox>
                         </m:HBox>
                     </m:VBox>
@@ -1242,133 +2221,189 @@
                                 width="48%"
                                 class="sapUiSmallMarginEnd"
                             >
-                                <chart:ChartContainer
-                                    id="chartContainer"
-                                    showFullScreen="true"
-                                    showPersonalization="false"
-                                    autoAdjustHeight="false"
-                                    showSelectionDetails="true"
-                                    title="Top Services by Cost"
-                                    width="100%"
-                                >
-                                    <chart:content>
-                                        <chart:ChartContainerContent>
-                                            <chart:content>
-                                                <viz:VizFrame
-                                                    id="serviceCostChart"
-                                                    vizType="column"
-                                                    width="100%"
-                                                    height="500px"
-                                                    uiConfig="{applicationSet:'fiori'}"
-                                                    vizProperties='{
+                                <m:Panel>
+                                    <m:HBox
+                                        width="100%"
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Center"
+                                    >
+                                        <m:Title
+                                            text="Top Services by Cost"
+                                            level="H4"
+                                        />
+
+                                        <m:Select
+                                            width="150px"
+                                            id="chartContainerSelection"
+                                            selectedKey="column"
+                                            change="onChartTypeChange"
+                                            items="{
+                                            path: 'obj>/chartTypes'
+                                                 }"
+                                        >
+                                            <core:Item
+                                                key="{obj>key}"
+                                                text="{obj>text}"
+                                            />
+                                        </m:Select>
+                                    </m:HBox>
+
+                                    <chart:ChartContainer
+                                        id="chartContainer"
+                                        showFullScreen="true"
+                                        showPersonalization="false"
+                                        autoAdjustHeight="false"
+                                        showSelectionDetails="true"
+                                        width="100%"
+                                    >
+                                        <chart:content>
+                                            <chart:ChartContainerContent>
+                                                <chart:content>
+                                                    <viz:VizFrame
+                                                        id="serviceCostChart"
+                                                        vizType="column"
+                                                        width="100%"
+                                                        height="500px"
+                                                        uiConfig="{applicationSet:'fiori'}"
+                                                        vizProperties='{
                                                     "categoryAxis": {
                                                     "label": { "rotation": -45, "visible": true }
                                                      },
                                                      "plotArea": { "dataLabel": { "visible": true } }
                                                      }'
-                                                >
-                                                    <viz:dataset>
-                                                        <viz.data:FlattenedDataset
-                                                            data="{costObj>/serviceCostChart}"
-                                                        >
-                                                            <viz.data:dimensions
+                                                    >
+                                                        <viz:dataset>
+                                                            <viz.data:FlattenedDataset
+                                                                data="{costObj>/serviceCostChart}"
                                                             >
-                                                                <viz.data:DimensionDefinition
-                                                                    name="Service"
-                                                                    value="{costObj>ServiceName}"
-                                                                />
-                                                            </viz.data:dimensions>
+                                                                <viz.data:dimensions
+                                                                >
+                                                                    <viz.data:DimensionDefinition
+                                                                        name="Service"
+                                                                        value="{costObj>ServiceName}"
+                                                                    />
+                                                                </viz.data:dimensions>
 
-                                                            <viz.data:measures>
-                                                                <viz.data:MeasureDefinition
-                                                                    name="Total Cost"
-                                                                    value="{costObj>TotalCost}"
-                                                                />
-                                                            </viz.data:measures>
-                                                        </viz.data:FlattenedDataset>
-                                                    </viz:dataset>
+                                                                <viz.data:measures
+                                                                >
+                                                                    <viz.data:MeasureDefinition
+                                                                        name="Total Cost"
+                                                                        value="{costObj>TotalCost}"
+                                                                    />
+                                                                </viz.data:measures>
+                                                            </viz.data:FlattenedDataset>
+                                                        </viz:dataset>
 
-                                                    <viz:feeds>
-                                                        <viz.feeds:FeedItem
-                                                            uid="valueAxis"
-                                                            type="Measure"
-                                                            values="Total Cost"
-                                                        />
-                                                        <viz.feeds:FeedItem
-                                                            uid="categoryAxis"
-                                                            type="Dimension"
-                                                            values="Service"
-                                                        />
-                                                    </viz:feeds>
-                                                </viz:VizFrame>
-                                            </chart:content>
-                                        </chart:ChartContainerContent>
-                                    </chart:content>
-                                </chart:ChartContainer>
+                                                        <viz:feeds>
+                                                            <viz.feeds:FeedItem
+                                                                uid="valueAxis"
+                                                                type="Measure"
+                                                                values="Total Cost"
+                                                            />
+                                                            <viz.feeds:FeedItem
+                                                                uid="categoryAxis"
+                                                                type="Dimension"
+                                                                values="Service"
+                                                            />
+                                                        </viz:feeds>
+                                                    </viz:VizFrame>
+                                                </chart:content>
+                                            </chart:ChartContainerContent>
+                                        </chart:content>
+                                    </chart:ChartContainer>
+                                </m:Panel>
                             </m:VBox>
 
                             <m:VBox width="48%">
-                                <chart:ChartContainer
-                                    id="subaccountChartContainer"
-                                    showFullScreen="true"
-                                    showPersonalization="false"
-                                    autoAdjustHeight="false"
-                                    showSelectionDetails="true"
-                                    title="Cost by Subaccount"
-                                    width="100%"
-                                >
-                                    <chart:content>
-                                        <chart:ChartContainerContent>
-                                            <chart:content>
-                                                <viz:VizFrame
-                                                    id="subaccountPieChart"
-                                                    vizType="pie"
-                                                    width="100%"
-                                                    height="500px"
-                                                    uiConfig="{applicationSet:'fiori'}"
-                                                    vizProperties='{
+                                <m:Panel>
+                                    <m:HBox
+                                        width="100%"
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Center"
+                                    >
+                                        <m:Title
+                                            text="Cost by Subaccount"
+                                            level="H4"
+                                        />
+
+                                        <m:Select
+                                            width="150px"
+                                            id="subaccountChartContainerSelection"
+                                            selectedKey="pie"
+                                            change="onChartTypeChange"
+                                            items="{
+                                            path: 'obj>/chartTypes'
+                                                 }"
+                                        >
+                                            <core:Item
+                                                key="{obj>key}"
+                                                text="{obj>text}"
+                                            />
+                                        </m:Select>
+                                    </m:HBox>
+
+                                    <chart:ChartContainer
+                                        id="subaccountChartContainer"
+                                        showFullScreen="true"
+                                        showPersonalization="false"
+                                        autoAdjustHeight="false"
+                                        showSelectionDetails="true"
+                                        width="100%"
+                                    >
+                                        <chart:content>
+                                            <chart:ChartContainerContent>
+                                                <chart:content>
+                                                    <viz:VizFrame
+                                                        id="subaccountPieChart"
+                                                        vizType="pie"
+                                                        width="100%"
+                                                        height="500px"
+                                                        uiConfig="{applicationSet:'fiori'}"
+                                                        vizProperties='{
                                                     "plotArea": { "dataLabel": { "visible": true } },
                                                     "legend": { "visible": true }
                                                 }'
-                                                >
-                                                    <viz:dataset>
-                                                        <viz.data:FlattenedDataset
-                                                            data="{costObj>/subaccountCostChart}"
-                                                        >
-                                                            <viz.data:dimensions
+                                                    >
+                                                        <viz:dataset>
+                                                            <viz.data:FlattenedDataset
+                                                                data="{costObj>/subaccountCostChart}"
                                                             >
-                                                                <viz.data:DimensionDefinition
-                                                                    name="Subaccount"
-                                                                    value="{costObj>SubaccountName}"
-                                                                />
-                                                            </viz.data:dimensions>
+                                                                <viz.data:dimensions
+                                                                >
+                                                                    <viz.data:DimensionDefinition
+                                                                        name="Subaccount"
+                                                                        value="{costObj>SubaccountName}"
+                                                                    />
+                                                                </viz.data:dimensions>
 
-                                                            <viz.data:measures>
-                                                                <viz.data:MeasureDefinition
-                                                                    name="Cost"
-                                                                    value="{costObj>Cost}"
-                                                                />
-                                                            </viz.data:measures>
-                                                        </viz.data:FlattenedDataset>
-                                                    </viz:dataset>
+                                                                <viz.data:measures
+                                                                >
+                                                                    <viz.data:MeasureDefinition
+                                                                        name="Cost"
+                                                                        value="{costObj>Cost}"
+                                                                    />
+                                                                </viz.data:measures>
+                                                            </viz.data:FlattenedDataset>
+                                                        </viz:dataset>
 
-                                                    <viz:feeds>
-                                                        <viz.feeds:FeedItem
-                                                            uid="size"
-                                                            type="Measure"
-                                                            values="Cost"
-                                                        />
-                                                        <viz.feeds:FeedItem
-                                                            uid="color"
-                                                            type="Dimension"
-                                                            values="Subaccount"
-                                                        />
-                                                    </viz:feeds>
-                                                </viz:VizFrame>
-                                            </chart:content>
-                                        </chart:ChartContainerContent>
-                                    </chart:content>
-                                </chart:ChartContainer>
+                                                        <viz:feeds>
+                                                            <viz.feeds:FeedItem
+                                                                uid="size"
+                                                                type="Measure"
+                                                                values="Cost"
+                                                            />
+                                                            <viz.feeds:FeedItem
+                                                                uid="color"
+                                                                type="Dimension"
+                                                                values="Subaccount"
+                                                            />
+                                                        </viz:feeds>
+                                                    </viz:VizFrame>
+                                                </chart:content>
+                                            </chart:ChartContainerContent>
+                                        </chart:content>
+                                    </chart:ChartContainer>
+                                </m:Panel>
                             </m:VBox>
                         </m:HBox>
 
@@ -1378,93 +2413,148 @@
                             class="sapUiMediumMarginTop"
                         >
                             <m:VBox width="48%">
-                                <chart:ChartContainer
-                                    id="monthlyTrendContainer"
-                                    showFullScreen="true"
-                                    showPersonalization="true"
-                                    autoAdjustHeight="true"
-                                    title="Monthly Cost Trend"
-                                    width="100%"
-                                >
-                                    <chart:content>
-                                        <chart:ChartContainerContent
-                                            icon="sap-icon://line-chart"
-                                            title="Monthly Cost Trend"
+                                <m:Panel>
+                                    <m:HBox
+                                        width="100%"
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Center"
+                                    >
+                                        <m:Title
+                                            text="Monthly Cost Trend"
+                                            level="H4"
+                                        />
+
+                                        <m:Select
+                                            width="150px"
+                                            id="monthlyTrendContainerSelection"
+                                            selectedKey="line"
+                                            change="onChartTypeChange"
+                                            items="{
+                                            path: 'obj>/chartTypes'
+                                                 }"
                                         >
-                                            <chart:content>
-                                                <viz:VizFrame
-                                                    id="monthlyTrendChart"
-                                                    vizType="line"
-                                                    width="100%"
-                                                    height="500px"
-                                                    uiConfig="{applicationSet:'fiori'}"
-                                                    vizProperties='{
-                                             "plotArea": { "dataLabel": { "visible": true }},
-                                                        "valueAxis": { "title": { "visible": true, "text": "Total Cost" }},
-                                                        "categoryAxis": { "title": { "visible": true, "text": "Month" }}
-                                             }'
-                                                >
-                                                    <viz:dataset>
-                                                        <viz.data:FlattenedDataset
-                                                            data="{costObj>/monthlyTrendChart}"
-                                                        >
-                                                            <viz.data:dimensions
+                                            <core:Item
+                                                key="{obj>key}"
+                                                text="{obj>text}"
+                                            />
+                                        </m:Select>
+                                    </m:HBox>
+                                    <chart:ChartContainer
+                                        id="monthlyTrendContainer"
+                                        showFullScreen="true"
+                                        showPersonalization="true"
+                                        autoAdjustHeight="true"
+                                        showSelectionDetails="true"
+                                        width="100%"
+                                    >
+                                        <chart:content>
+                                            <chart:ChartContainerContent
+                                                icon="sap-icon://line-chart"
+                                                title="Monthly Cost Trend"
+                                            >
+                                                <chart:content>
+                                                    <viz:VizFrame
+                                                        id="monthlyTrendChart"
+                                                        vizType="line"
+                                                        width="100%"
+                                                        height="500px"
+                                                        uiConfig="{applicationSet:'fiori'}"
+                                                        vizProperties='{
+                                                            "plotArea": { "dataLabel": { "visible": true }},
+                                                            "valueAxis": { "title": { "visible": true, "text": "Total Cost" }},
+                                                            "categoryAxis": { "title": { "visible": true, "text": "Month" }}
+                                                            }'
+                                                    >
+                                                        <viz:dataset>
+                                                            <viz.data:FlattenedDataset
+                                                                data="{costObj>/monthlyTrendChart}"
                                                             >
-                                                                <viz.data:DimensionDefinition
-                                                                    name="Month"
-                                                                    value="{costObj>Month}"
-                                                                />
-                                                            </viz.data:dimensions>
+                                                                <viz.data:dimensions
+                                                                >
+                                                                    <viz.data:DimensionDefinition
+                                                                        name="Month"
+                                                                        value="{costObj>Month}"
+                                                                    />
+                                                                </viz.data:dimensions>
 
-                                                            <viz.data:measures>
-                                                                <viz.data:MeasureDefinition
-                                                                    name="Total Cost"
-                                                                    value="{costObj>TotalCost}"
-                                                                />
-                                                            </viz.data:measures>
-                                                        </viz.data:FlattenedDataset>
-                                                    </viz:dataset>
+                                                                <viz.data:measures
+                                                                >
+                                                                    <viz.data:MeasureDefinition
+                                                                        name="Total Cost"
+                                                                        value="{costObj>TotalCost}"
+                                                                    />
+                                                                </viz.data:measures>
+                                                            </viz.data:FlattenedDataset>
+                                                        </viz:dataset>
 
-                                                    <viz:feeds>
-                                                        <viz.feeds:FeedItem
-                                                            uid="valueAxis"
-                                                            type="Measure"
-                                                            values="Total Cost"
-                                                        />
-                                                        <viz.feeds:FeedItem
-                                                            uid="categoryAxis"
-                                                            type="Dimension"
-                                                            values="Month"
-                                                        />
-                                                    </viz:feeds>
-                                                </viz:VizFrame>
-                                            </chart:content>
-                                        </chart:ChartContainerContent>
-                                    </chart:content>
-                                </chart:ChartContainer>
+                                                        <viz:feeds>
+                                                            <viz.feeds:FeedItem
+                                                                uid="valueAxis"
+                                                                type="Measure"
+                                                                values="Total Cost"
+                                                            />
+                                                            <viz.feeds:FeedItem
+                                                                uid="categoryAxis"
+                                                                type="Dimension"
+                                                                values="Month"
+                                                            />
+                                                        </viz:feeds>
+                                                    </viz:VizFrame>
+                                                </chart:content>
+                                            </chart:ChartContainerContent>
+                                        </chart:content>
+                                    </chart:ChartContainer>
+                                </m:Panel>
                             </m:VBox>
 
                             <m:VBox width="48%">
-                                <chart:ChartContainer
-                                    id="planChartContainer"
-                                    showFullScreen="true"
-                                    showPersonalization="false"
-                                    autoAdjustHeight="false"
-                                    title="Cost by Plan"
-                                    width="100%"
-                                >
-                                    <chart:content>
-                                        <chart:ChartContainerContent
-                                            title="Cost by Plan"
+                                <m:Panel>
+                                    <m:HBox
+                                        width="100%"
+                                        justifyContent="SpaceBetween"
+                                        alignItems="Center"
+                                    >
+                                        <m:Title
+                                            text="Cost by Plan"
+                                            level="H4"
+                                        />
+
+                                        <m:Select
+                                            width="150px"
+                                            id="planChartContainerSelection"
+                                            selectedKey="pie"
+                                            change="onChartTypeChange"
+                                            items="{
+                                            path: 'obj>/chartTypes'
+                                                 }"
                                         >
-                                            <chart:content>
-                                                <viz:VizFrame
-                                                    id="planPieChart"
-                                                    vizType="pie"
-                                                    width="100%"
-                                                    height="500px"
-                                                    uiConfig="{applicationSet:'fiori'}"
-                                                    vizProperties='{
+                                            <core:Item
+                                                key="{obj>key}"
+                                                text="{obj>text}"
+                                            />
+                                        </m:Select>
+                                    </m:HBox>
+
+                                    <chart:ChartContainer
+                                        id="planChartContainer"
+                                        showFullScreen="true"
+                                        showPersonalization="false"
+                                        autoAdjustHeight="false"
+                                        showSelectionDetails="true"
+                                        width="100%"
+                                    >
+                                        <chart:content>
+                                            <chart:ChartContainerContent
+                                                title="Cost by Plan"
+                                            >
+                                                <chart:content>
+                                                    <viz:VizFrame
+                                                        id="planPieChart"
+                                                        vizType="pie"
+                                                        width="100%"
+                                                        height="500px"
+                                                        uiConfig="{applicationSet:'fiori'}"
+                                                        vizProperties='{
                                                             "plotArea": {
                                                            "dataLabel": {
                                                                "visible": true,
@@ -1473,48 +2563,411 @@
                                                                      },
                                                      "legend": { "visible": true }
                                                              }'
-                                                >
-                                                    <viz:dataset>
-                                                        <viz.data:FlattenedDataset
-                                                            data="{costObj>/planCostChart}"
-                                                        >
-                                                            <viz.data:dimensions
+                                                    >
+                                                        <viz:dataset>
+                                                            <viz.data:FlattenedDataset
+                                                                data="{costObj>/planCostChart}"
                                                             >
-                                                                <viz.data:DimensionDefinition
-                                                                    name="Plan"
-                                                                    value="{costObj>PlanName}"
-                                                                />
-                                                            </viz.data:dimensions>
+                                                                <viz.data:dimensions
+                                                                >
+                                                                    <viz.data:DimensionDefinition
+                                                                        name="Plan"
+                                                                        value="{costObj>PlanName}"
+                                                                    />
+                                                                </viz.data:dimensions>
 
-                                                            <viz.data:measures>
-                                                                <viz.data:MeasureDefinition
-                                                                    name="Cost"
-                                                                    value="{costObj>Cost}"
-                                                                />
-                                                            </viz.data:measures>
-                                                        </viz.data:FlattenedDataset>
-                                                    </viz:dataset>
+                                                                <viz.data:measures
+                                                                >
+                                                                    <viz.data:MeasureDefinition
+                                                                        name="Cost"
+                                                                        value="{costObj>Cost}"
+                                                                    />
+                                                                </viz.data:measures>
+                                                            </viz.data:FlattenedDataset>
+                                                        </viz:dataset>
 
-                                                    <viz:feeds>
-                                                        <viz.feeds:FeedItem
-                                                            uid="size"
-                                                            type="Measure"
-                                                            values="Cost"
-                                                        />
-                                                        <viz.feeds:FeedItem
-                                                            uid="color"
-                                                            type="Dimension"
-                                                            values="Plan"
-                                                        />
-                                                    </viz:feeds>
-                                                </viz:VizFrame>
-                                            </chart:content>
-                                        </chart:ChartContainerContent>
-                                    </chart:content>
-                                </chart:ChartContainer>
+                                                        <viz:feeds>
+                                                            <viz.feeds:FeedItem
+                                                                uid="size"
+                                                                type="Measure"
+                                                                values="Cost"
+                                                            />
+                                                            <viz.feeds:FeedItem
+                                                                uid="color"
+                                                                type="Dimension"
+                                                                values="Plan"
+                                                            />
+                                                        </viz:feeds>
+                                                    </viz:VizFrame>
+                                                </chart:content>
+                                            </chart:ChartContainerContent>
+                                        </chart:content>
+                                    </chart:ChartContainer>
+                                </m:Panel>
                             </m:VBox>
                         </m:HBox>
                     </m:VBox>
+                </m:IconTabFilter>
+
+                <m:IconTabFilter
+                    text="Users"
+                    key="users"
+                    design="Horizontal"
+                    icon="sap-icon://group"
+                    iconColor="Positive"
+                >
+                    <m:Panel class="sapUiSmallMarginBottom">
+                        <m:HBox
+                            justifyContent="SpaceBetween"
+                            width="100%"
+                        >
+                            <m:HBox>
+                                <m:Text
+                                    text=""
+                                    class="sapUiSmallMarginBegin"
+                                />
+                            </m:HBox>
+
+                            <m:HBox>
+                                <m:ComboBox
+                                    tooltip="Select Global Account"
+                                    id="uGAccountUsers"
+                                    placeholder="All Global Accounts"
+                                    class="sapUiSmallMarginEnd"
+                                    width="250px"
+                                    items="{path: 'usersModel>/uniqueUsersGA'}"
+                                >
+                                    <core:Item
+                                        key="{usersModel>}"
+                                        text="{usersModel>}"
+                                    />
+                                </m:ComboBox>
+
+                                <m:HBox>
+                                    <m:Button
+                                        icon="sap-icon://search"
+                                        press="onPressUsersGoButton"
+                                        type="Success"
+                                    />
+                                </m:HBox>
+                            </m:HBox>
+                        </m:HBox>
+                    </m:Panel>
+
+                    <m:Panel
+                        id="userCardInfoBar"
+                        visible="false"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <m:HBox
+                            wrap="NoWrap"
+                            width="100%"
+                            fitContainer="true"
+                            class="tileContainer"
+                            justifyContent="SpaceBetween"
+                        >
+                            <!-- Apps -->
+                            <m:VBox class="customUserTile totalUserTile">
+                                <m:Text
+                                    text="Total Users"
+                                    class="tileHeader"
+                                />
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://sum"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{usersModel>/totalUserCount}"
+                                        class="tileValue"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+
+                            <!-- Running -->
+                            <m:VBox class="customUserTile IDPCountTile">
+                                <m:Text
+                                    text="IDP Count"
+                                    class="tileHeader"
+                                />
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://product"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{usersModel>/IDPCount}"
+                                        class="tileValue"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+
+                            <!-- Stopped -->
+                            <m:VBox class="customUserTile notActiveUserTile">
+                                <m:Text
+                                    text="Inactive Users"
+                                    class="tileHeader"
+                                />
+
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://status-inactive"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{usersModel>/notActiveCount}"
+                                        class="tileValue"
+                                    />
+
+                                    <m:Text
+                                        text="(since 30+ Days)"
+                                        class="tileSubHeader"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+
+                            <!-- Error -->
+                            <m:VBox class="customUserTile newAddedTile">
+                                <m:Text
+                                    text="Newly Added Users"
+                                    class="tileHeader"
+                                />
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://activity-individual"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{usersModel>/newUsersCount}"
+                                        class="tileValue"
+                                    />
+
+                                    <m:Text
+                                        text="(In Last 7 Days)"
+                                        class="tileSubHeader"
+                                    />
+                                </m:HBox>
+                            </m:VBox>
+
+                            <!-- <m:VBox class="customUserTile memoryTile">
+                                <m:Text
+                                    text="Consume Memory"
+                                    class="tileHeader"
+                                />
+                                <m:HBox
+                                    alignItems="Center"
+                                    class="tileContentRow"
+                                >
+                                    <core:Icon
+                                        src="sap-icon://lateness"
+                                        class="tileIcon"
+                                    />
+                                    <m:Text
+                                        text="{spaceDataModel>/iMemoryConsume}"
+                                        class="tileValue"
+                                    />
+                                </m:HBox>
+                            </m:VBox> -->
+                        </m:HBox>
+                    </m:Panel>
+
+                    <table:Table
+                        id="userTable"
+                        selectionMode="None"
+                        visible="false"
+                        rowsUpdated="onUsersTableUpdated"
+                        rows="{
+                            path: 'usersModel>/users',
+                            sorter: {
+                                path: 'givenName',
+                                descending: false
+                                }
+                             }"
+                        enableColumnReordering="true"
+                        showColumnVisibilityMenu="true"
+                        visibleRowCountMode="Fixed"
+                        ariaLabelledBy="title"
+                    >
+                    <table:extension>
+                            <m:OverflowToolbar style="Clear">
+                                <m:Title
+                                    text="Users Data"
+                                />
+                                <m:ToolbarSpacer />
+                                <m:Button
+                                    id="btnDownloadUsers"
+                                    text="Download Users"
+                                    icon="sap-icon://download"
+                                    type="Emphasized"
+                                    press=".onDownloadData"
+                                />
+                            </m:OverflowToolbar>
+                        </table:extension>
+                        <table:columns>
+                            <!-- Given Name -->
+                            <table:Column
+                                width="12rem"
+                                sortProperty="globalAccountName"
+                                filterProperty="globalAccountName"
+                            >
+                                <m:Label text="Global Account" />
+                                <table:template>
+                                    <m:Text
+                                        text="{usersModel>displayGlobalAccountName}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="12rem"
+                                sortProperty="subaccountName"
+                                filterProperty="subaccountName"
+                            >
+                                <m:Label text="Sub Account" />
+                                <table:template>
+                                    <m:Text
+                                        text="{usersModel>displaySubaccountName}"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="12rem"
+                                sortProperty="givenName"
+                                filterProperty="givenName"
+                            >
+                                <m:Label text="First Name" />
+                                <table:template>
+                                    <m:Text text="{usersModel>givenName}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Family Name -->
+                            <table:Column
+                                width="12rem"
+                                sortProperty="familyName"
+                                filterProperty="familyName"
+                            >
+                                <m:Label text="Last Name" />
+                                <table:template>
+                                    <m:Text text="{usersModel>familyName}" />
+                                </table:template>
+                            </table:Column>
+
+                            <table:Column
+                                width="18rem"
+                                sortProperty="username"
+                                filterProperty="username"
+                            >
+                                <m:Label text="Username" />
+                                <table:template>
+                                    <m:Text text="{usersModel>username}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Email -->
+                            <table:Column
+                                width="18rem"
+                                sortProperty="email"
+                                filterProperty="email"
+                            >
+                                <m:Label text="Email" />
+                                <table:template>
+                                    <m:Text text="{usersModel>email}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Username -->
+                            <table:Column
+                                width="18rem"
+                                sortProperty="externalId"
+                                filterProperty="externalId"
+                            >
+                                <m:Label text="External ID" />
+                                <table:template>
+                                    <m:Text text="{usersModel>externalId}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Origin -->
+                            <table:Column
+                                width="17rem"
+                                sortProperty="origin"
+                                filterProperty="origin"
+                            >
+                                <m:Label text="Origin" />
+                                <table:template>
+                                    <m:Text text="{usersModel>origin}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Active Status -->
+                            <table:Column
+                                width="8rem"
+                                sortProperty="active"
+                                filterProperty="active"
+                            >
+                                <m:Label text="Status" />
+                                <table:template>
+                                    <m:ObjectStatus
+                                        text="{= ${usersModel>active} ? 'Active' : 'Inactive' }"
+                                        state="{= ${usersModel>active} ? 'Success' : 'Error' }"
+                                        class="userStatus"
+                                    />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- Created Date -->
+                            <table:Column
+                                width="12rem"
+                                sortProperty="created"
+                                filterProperty="created01"
+                            >
+                                <m:Label text="Created On" />
+                                <table:template>
+                                    <m:Text text="{usersModel>created01}" />
+                                </table:template>
+                            </table:Column>
+
+                            <!-- <table:Column
+                                width="12rem"
+                                sortProperty="previousLogonTime"
+                                filterProperty="previousLogonTime01"
+                            >
+                                <m:Label text="Previous Login" />
+                                <table:template>
+                                    <m:Text
+                                        text="{usersModel>previousLogonTime01}"
+                                    />
+                                </table:template>
+                            </table:Column> -->
+
+                            <table:Column
+                                width="12rem"
+                                sortProperty="lastLogonTime"
+                                filterProperty="lastLogonTime01"
+                            >
+                                <m:Label text="Last Login" />
+                                <table:template>
+                                    <m:Text
+                                        text="{usersModel>lastLogonTime01}"
+                                    />
+                                </table:template>
+                            </table:Column>
+                        </table:columns>
+                    </table:Table>
                 </m:IconTabFilter>
             </m:items>
         </m:IconTabBar>

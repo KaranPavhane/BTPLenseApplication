@@ -5,7 +5,26 @@
       "clientId": "sb-5eead6c7-ae37-4e33-bb37-54c261f8f385!b501823|uas!b36585",
       "clientSecret": "6589e840-701a-4fc9-8294-901884444e12$9OyAGVOiGlKFvOrrxQYfWxaH7YCmCqvVhNbiUMZJM6c=",
       "usageUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlyUsage",
-      "costUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlySubaccountsCost"
+      "costUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlySubaccountsCost",
+      "cftoken": "https://login.cf.us10-001.hana.ondemand.com/oauth/token",
+      "cftoken_grant_type": "password",
+      "cftoken_username": "kunal.ingale@initiumdigital.com",
+      "cftoken_password": "KBTug@13231",
+      "cftoken_client_id": "cf",
+      "cf_space": "https://api.cf.us10-001.hana.ondemand.com/v3/spaces",
+      "cf_spacequota": "https://api.cf.us10-001.hana.ondemand.com/v3/space_quotas",
+      "cf_org": "https://api.cf.us10-001.hana.ondemand.com/v3/organizations",
+      "cf_orgquota": "https://api.cf.us10-001.hana.ondemand.com/v3/organization_quotas",
+      "cf_apps": "https://api.cf.us10-001.hana.ondemand.com/v3/apps",
+      "cf_app_process": "https://api.cf.us10-001.hana.ondemand.com/v3/apps/app_guid/processes",
+      "cf_subaccount_token": "https://development-oc58dg9d.authentication.us10.hana.ondemand.com/oauth/token",
+      "cf_subaccount_token_user": "sb-na-4bc9a23a-fba8-412c-acdd-3db33b9af8ea!a264940",
+      "cf_subaccount_token_pwd": "f7bd711f-44f8-4cf0-a9a2-af8dd981ef2f$4okZot7ooiH6Qq-i46M2uonyUDMHqbFJTppzinXcyh4=",
+      "cf_subaccount_user": "https://api.authentication.us10.hana.ondemand.com/Users",
+      "cf_account_service_url": "https://accounts-service.cfapps.eu10.hana.ondemand.com/accounts/v1/subaccounts",
+      "cf_global_acc_url": "https://accounts-service.cfapps.eu10.hana.ondemand.com/accounts/v1/globalAccount",
+      "cf_account_service_user": "sb-4ad640f2-5174-486b-a7d5-9650090fb140-sa-deee955d-2b76-4209-b094-afc971a966ba-clone!b501823|cis-central!b14",
+      "cf_account_service_pwd": "50ed79d4-9200-49be-a934-e4c0e06c677a$KBAtDHhm30mP37q8UFjatobc4UB5zktpyIbFTM4i_p4="
     },
     {
       "authUrl": "https://3c545717trial-ga.authentication.eu10.hana.ondemand.com/oauth/token",
@@ -13,17 +32,47 @@
       "clientSecret": "b28d07db-b82d-4134-a0ec-1c867d19c082$PoUvw26LoUEWTONF46-sx6Ta_qhhkZjvsMCLfxVZTmc=",
       "usageUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlyUsage",
       "costUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlySubaccountsCost"
+    },
+    {
+      "authUrl": "https://drychemindiaprivatelimited.authentication.eu10.hana.ondemand.com/oauth/token",
+      "clientId": "sb-8bc119bc-4c7b-4ce7-9a3e-b6ee580d021b!b636441|uas!b36585",
+      "clientSecret": "5bbbf188-7d2c-41ea-9261-18f86f4e136b$G5FJhYVdh7D9DToy_vKDVq75eXy4CjY88jN9DcGsjJ8=",
+      "usageUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlyUsage",
+      "costUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlySubaccountsCost"
+    },
+    {
+      "authUrl": "https://sahyadrifarmspostharvestcarelimite.authentication.eu10.hana.ondemand.com/oauth/token",
+      "clientId": "sb-8d8fb278-ad8c-4481-9f3a-6f2f4365f234!b636458|uas!b36585",
+      "clientSecret": "45b7fa79-3694-4c42-8d22-780d52f8dedb$q4HNO4ghYhKMD-cnk7FpnIvHgJ_GgxNpn9VhdI_tOTQ=",
+      "usageUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlyUsage",
+      "costUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlySubaccountsCost"
+    },
+    {
+      "authUrl": "https://initiumdigitalpvtltd-02.authentication.eu10.hana.ondemand.com/oauth/token",
+      "clientId": "sb-e067bea8-9ec8-4a74-9b8e-37b62d2d913a!b636526|uas!b36585",
+      "clientSecret": "823de5d0-1948-48e2-9c2e-28e3cf1e1430$rEBfo8EWOBbZXwu0KG7qEnoH3JaigcDm1CWpDwm68WY=",
+      "usageUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlyUsage",
+      "costUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlySubaccountsCost"
+    },
+    {
+      "authUrl": "https://abhiyantaindiasolutionsprivatelimited.authentication.eu10.hana.ondemand.com/oauth/token",
+      "clientId": "sb-b3aee953-1363-478f-8dd5-68e9c80359d0!b634369|uas!b36585",
+      "clientSecret": "a1e96562-e8d0-4c08-943a-7df0974968a2$rq5mTGQuWPKdigSgyPdVo3I1VKaL_qNUTbk673GXmCk=",
+      "usageUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlyUsage",
+      "costUrl": "https://uas-reporting.cfapps.eu10.hana.ondemand.com/reports/v1/monthlySubaccountsCost",
+      "cftoken": "https://login.cf.eu30.hana.ondemand.com/oauth/token",
+      "cftoken_grant_type": "password",
+      "cftoken_username": "Sagar.m@abhiyantatech.com",
+      "cftoken_password": "Shourya@123",
+      "cftoken_client_id": "cf",
+      "cf_space": "https://api.cf.eu30.hana.ondemand.com/v3/spaces",
+      "cf_spacequota": "https://api.eu30.hana.ondemand.com/v3/space_quotas",
+      "cf_org": "https://api.cf.eu30.hana.ondemand.com/v3/organizations",
+      "cf_orgquota": "https://api.cf.eu30.hana.ondemand.com/v3/organization_quotas",
+      "cf_apps": "https://api.cf.eu30.hana.ondemand.com/v3/apps",
+      "cf_app_process": "https://api.cf.eu30.hana.ondemand.com/v3/apps/app_guid/processes"
     }
   ]
 }
-
-
-
-
-
-
-
-
-
-
-
+ 
+ 

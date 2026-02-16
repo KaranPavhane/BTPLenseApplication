@@ -16,3 +16,24 @@ Content-Type: application/json
   "fromDate": "202511",
   "toDate":   "202511"
 }
+
+###
+GET http://localhost:42853/odata/v4/metric/getSpacedetails
+
+### Fetch usage WITH parameters
+POST http://localhost:4004/odata/v4/metric/getSpacedetails
+Content-Type: application/json
+
+{
+
+}
+
+
+
+### Fetch usage WITH parameters
+POST http://localhost:4004/odata/v4/uas/fetchUsers
+Content-Type: application/json
+ 
+{
+ 
+}

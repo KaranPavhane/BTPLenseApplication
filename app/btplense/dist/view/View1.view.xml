@@ -25,16 +25,11 @@
                     tooltip="Uses Monitor"
                     iconColor="Positive"
                 >
-                    
-                    <m:Panel
-                        id="fromToDatePanel"
-                    >
+                    <m:Panel id="fromToDatePanel">
                         <m:headerToolbar>
                             <m:OverflowToolbar>
                                 <core:Icon src="sap-icon://filter" />
-                                <m:Title text="Filters" 
-                                    
-                                />
+                                <m:Title text="Filters" />
 
                                 <m:ToolbarSpacer />
 
@@ -70,7 +65,6 @@
                                     icon="sap-icon://search"
                                     width="30px"
                                     type="Success"
-                                  
                                     press="onPressLoadUsageData"
                                     class="sapUiSmallMarginEnd"
                                 />
@@ -424,8 +418,8 @@
                                     sorted="true"
                                     sortProperty="environmentInstanceName"
                                     filterProperty="environmentInstanceName"
-                                > 
-                                     <table:label>
+                                >
+                                    <table:label>
                                         <m:Label
                                             text="Environment Instance Name"
                                         />

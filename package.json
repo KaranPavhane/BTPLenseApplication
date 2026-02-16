@@ -29,10 +29,9 @@
   ],
   "cds": {
     "requires": {
-       "auth": "mocked",
+      "auth": "mocked",
       "[production]": {
         "db": "hana"
-      
       }
     }
   }

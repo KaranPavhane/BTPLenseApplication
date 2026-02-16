@@ -76,7 +76,7 @@
 
 /* === TEXT === */
 .statTitle {
-    font-size: 14px;
+    font-size: 18px;
     color: #555;
 }
 
@@ -120,4 +120,163 @@
 
 .iconBoxBlue {
     background: #dff8ff;
+}
+
+
+
+
+
+
+/* ===== Container spacing ===== */
+.tileContainer {
+    gap: 24px;
+}
+
+/* ===== Base Tile ===== */
+.customTile {
+    min-width: 15%;
+    min-height: 60px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Hover */
+.customTile:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+}
+
+/* ===== Background Gradients ===== */
+.appsTile {
+    background: linear-gradient(135deg,#2c4b8e,#3f6fd1);
+}
+
+.runningTile {
+    background: linear-gradient(135deg,#159957,#38ef7d);
+}
+
+.stopTile {
+    background: linear-gradient(135deg,#f7971e,#ffd200);
+}
+
+.errorTile {
+    background: linear-gradient(135deg,#cb2d3e,#ef473a);
+}
+
+.memoryTile {
+    background: linear-gradient(135deg,#5f2c82,#49a09d);
+}
+
+.runningMemoryTile {
+    background: linear-gradient(135deg,#e72472,#201b1a);
+}
+
+
+/* ===== Header ===== */
+.tileHeader {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+.tileSubHeader{
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-align: end;
+}
+
+/* ===== Content Row ===== */
+.tileContentRow {
+    gap: 14px;
+}
+
+/* ===== Icon ===== */
+.tileIcon {
+    font-size: 2.6rem;
+    color: #ffffff;
+}
+
+/* ===== Value ===== */
+.tileValue {
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.mbValue {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+
+
+
+
+
+/* User Table Cards */
+
+/* ===== Base Tile ===== */
+.customUserTile {
+    width: 270px;
+    min-height: 90px;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Hover */
+.customUserTile:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.25);
+}
+
+/* ===== Background Gradients ===== */
+/* Total Users - Royal Blue Glass Feel */
+.totalUserTile {
+    background: linear-gradient(135deg, #1e3c72, #2a5298, #4e73df);
+}
+
+/* IDP Count - Fresh Emerald */
+.IDPCountTile {
+    background: linear-gradient(135deg, #0f9b0f, #38ef7d, #56fca2);
+}
+
+/* Not Active Users - Modern Amber */
+.notActiveUserTile {
+    background: linear-gradient(135deg, #ff8c00, #ffb347, #ffd86f);
+}
+
+/* Newly Added - Premium Red/Pink */
+.newAddedTile {
+    background: linear-gradient(135deg, #b31217, #e52d27, #ff6a5c);
+}
+
+
+.userStatus{
+    font-size: 2.2rem;
+    font-weight: 600;
+    border-radius:20px;
+   
+}
+
+/* .fixedUsageTable {
+    height: 500px !important;
+} */
+
+
+.sapMObjStatusInverted {
+    font-weight: 600;
+    border-radius: 20px;
 }

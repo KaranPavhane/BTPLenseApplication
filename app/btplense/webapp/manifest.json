@@ -23,6 +23,14 @@
           "annotations": [],
           "odataVersion": "4.0"
         }
+      },
+       "spaceService": {
+        "uri": "/odata/v4/metric/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
       }
     },
     "crossNavigation": {
@@ -83,7 +91,17 @@
           "autoExpandSelect": true,
           "earlyRequests": true
         }
+      },
+       "spaceModel": {
+        "dataSource": "spaceService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
       }
+
     },
     "resources": {
       "css": [
@@ -111,12 +129,21 @@
           "target": [
             "TargetView1"
           ]
+        },
+        {
+          "name": "UsageDetail",
+          "pattern": "usage/{usageId}",
+          "target": "UsageDetail"
         }
       ],
       "targets": {
         "TargetView1": {
           "id": "View1",
           "name": "View1"
+        },
+        "UsageDetail": {
+          "id": "DetailPage",
+          "name": "DetailPage"
         }
       }
     },
